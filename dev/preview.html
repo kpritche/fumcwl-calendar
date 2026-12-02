@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calendar preview</title>
+<!-- Stands in for the Squarespace page: stone background, the site's theme variables, a stand-in heading font. -->
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@800&family=Source+Sans+3:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  :root { --black-hsl: 158,60%,17%; --white-hsl: 26,16%,91%; --accent-hsl: 24,87%,55%; --lightAccent-hsl: 172,51%,52%; --darkAccent-hsl: 194,75%,53%; }
+  body { margin: 0; padding: 24px 10px 48px; background: hsla(var(--white-hsl),1); color: hsla(var(--black-hsl),1); font-family: 'Source Sans 3', sans-serif; }
+  h1, h2, h3 { font-family: Nunito, sans-serif; font-weight: 800; }
+  /* Hostile site CSS the shadow root must shrug off. */
+  button { background: red !important; border-radius: 0 !important; } a { color: purple; } ul { margin: 99px; }
+</style>
+</head>
+<body>
+<div id="slot"></div>
+<script type="module">
+  // ?feed=<url> picks the feed; ?now=<ISO> freezes the clock for the stale and Sunday checks.
+  const q = new URLSearchParams(location.search);
+  const block = await (await fetch('/dist/calendar-block.html')).text();
+  const html = block.replace(/data-fumc-calendar="[^"]*"/, `data-fumc-calendar="${q.get('feed') || '/dev/feed.json'}"`);
+  if (q.get('now')) { const fixed = Date.parse(q.get('now')); const Real = Date;
+    globalThis.Date = class extends Real { constructor(...a) { a.length ? super(...a) : super(fixed); } static now() { return fixed; } }; }
+  const slot = document.getElementById('slot');
+  if (q.get('w')) { slot.style.maxWidth = `${Number(q.get('w'))}px`; slot.style.margin = '0 auto'; } // phone layout follows the block's width
+  slot.innerHTML = html;
+  for (const old of slot.querySelectorAll('script')) { const s = document.createElement('script'); s.textContent = old.textContent; old.replaceWith(s); }
+</script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "name": "fumcwl-calendar",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/",
+    "typecheck": "tsc -p .",
+    "build": "bun widget/build.mjs",
+    "verify": "node --test test/ && tsc -p . && bun widget/build.mjs"
+  },
+  "devDependencies": { "@types/node": "^20", "typescript": "^5" }
+}
