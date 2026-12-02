@@ -15,7 +15,15 @@
  * hold names and phone numbers, and the page does not show them.
  */
 
+import { addDays, localParts } from '../shared/dates.mjs';
+
 export const FEED_VERSION = 1;
+
+/**
+ * The domain in every subscription UID. It must never change: a calendar app
+ * treats an event whose UID changed as a different event.
+ */
+const UID_DOMAIN = 'planningcenteronline.com';
 
 /** Marker a calendar's PCO description carries to start switched off. */
 const HIDDEN_MARKER = /hidden\s+by\s+default/i;
@@ -39,26 +47,14 @@ const HEX = /^#[0-9a-f]{6}$/i;
 /** @param {string|null|undefined} text */
 const clean = (text) => (text || '').replace(/\s+/g, ' ').trim();
 
-/**
- * Wall-clock parts of an instant in a time zone.
- * @param {Date} instant @param {string} tz
- */
-export function localParts(instant, tz) {
-  const parts = new Intl.DateTimeFormat('en-CA', {
-    timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit',
-    hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
-  }).formatToParts(instant);
-  /** @type {Record<string, string>} */
-  const p = {};
-  for (const part of parts) p[part.type] = part.value;
-  return { date: `${p.year}-${p.month}-${p.day}`, time: `${p.hour}:${p.minute}` };
-}
-
-/** @param {string} date YYYY-MM-DD @param {number} days */
-export function addDays(date, days) {
-  const d = new Date(`${date}T00:00:00Z`);
-  d.setUTCDate(d.getUTCDate() + days);
-  return d.toISOString().slice(0, 10);
+/** An https link with nothing in it that could start a new line in a file. @param {unknown} value */
+function httpsUrl(value) {
+  if (typeof value !== 'string' || /[\x00-\x20\x7f]/.test(value)) return '';
+  try {
+    return new URL(value).protocol === 'https:' ? value : '';
+  } catch {
+    return '';
+  }
 }
 
 /**
@@ -189,7 +185,7 @@ export function buildFeed({ calendars, tagGroups, tags, instancePages, now, tz, 
       repeats: /^does not repeat$/i.test(repeats) ? '' : repeats,
       featured: Boolean(pa.featured),
       where: clean(location.split(' - ')[0]),
-      url: typeof a.church_center_url === 'string' && /^https:\/\//.test(a.church_center_url) ? a.church_center_url : '',
+      url: httpsUrl(a.church_center_url),
       startMs: start.getTime(),
       endMs: (end || start).getTime(),
       location,
@@ -267,7 +263,7 @@ export function buildFeed({ calendars, tagGroups, tags, instancePages, now, tz, 
 
   const shown = new Set(feedCalendars.filter((c) => !c.hidden).map((c) => c.id));
   const calendarName = (feedCalendars.find((c) => c.default) || feedCalendars[0])?.name || 'Calendar';
-  const ics = buildIcs(rows.filter((r) => shown.has(r.cal)), { name: calendarName, now, home });
+  const ics = buildIcs(rows.filter((r) => shown.has(r.cal)), { name: calendarName, now });
   return { feed, ics };
 }
 
@@ -296,16 +292,15 @@ const icsUtc = (ms) => new Date(ms).toISOString().replace(/[-:]/g, '').replace(/
 /**
  * The subscription file: every public event on a calendar that starts shown.
  * @param {Array<FeedEvent & { startMs: number, endMs: number, location: string }>} rows
- * @param {{ name: string, now: Date, home: string }} meta
+ * @param {{ name: string, now: Date }} meta
  */
-function buildIcs(rows, { name, now, home }) {
-  const host = home ? new URL(home).host : 'calendar';
+function buildIcs(rows, { name, now }) {
   const lines = [
     'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//fumcwl-calendar//feed//EN', 'CALSCALE:GREGORIAN',
     'METHOD:PUBLISH', `X-WR-CALNAME:${icsText(name)}`, 'REFRESH-INTERVAL;VALUE=DURATION:PT1H', 'X-PUBLISHED-TTL:PT1H',
   ];
   for (const r of rows) {
-    lines.push('BEGIN:VEVENT', `UID:pco-${r.id}@${host}`, `DTSTAMP:${icsUtc(now.getTime())}`);
+    lines.push('BEGIN:VEVENT', `UID:pco-${r.id}@${UID_DOMAIN}`, `DTSTAMP:${icsUtc(now.getTime())}`);
     if (r.allDay) {
       lines.push(`DTSTART;VALUE=DATE:${r.date.replace(/-/g, '')}`,
         `DTEND;VALUE=DATE:${addDays(r.endDate || r.date, 1).replace(/-/g, '')}`);

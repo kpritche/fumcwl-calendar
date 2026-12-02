@@ -33,19 +33,21 @@ function usableZone(zone) {
 async function main() {
   const outDir = process.argv[2];
   if (!outDir) throw new Error('Usage: node feed/build-feed.mjs <output-dir>');
-  const appId = process.env.PCO_APP_ID || process.env.PCO_CLIENT_ID || '';
+  const appId = process.env.PCO_APP_ID || '';
   const secret = process.env.PCO_SECRET || '';
   if (!appId || !secret) throw new Error('PCO_APP_ID and PCO_SECRET must be set.');
 
   const pco = pcoClient({ appId, secret });
   const now = new Date();
-  const from = new Date(now.getTime() - 2 * 86400000); // catches events still running
+  // Look back two weeks so a long event that is still running stays on the page;
+  // the model drops anything that has already ended.
+  const from = new Date(now.getTime() - 14 * 86400000);
   const to = new Date(now.getTime() + DAYS_AHEAD * 86400000);
 
   const [zone, calendars, tagGroups, instancePages] = await Promise.all([
     pco.timeZone(), pco.calendars(), pco.tagGroups(), pco.eventInstances(from, to),
   ]);
-  const tz = usableZone(process.env.CALENDAR_TZ || '') || usableZone(zone) || FALLBACK_TZ;
+  const tz = usableZone(zone) || FALLBACK_TZ;
 
   const { feed, ics } = buildFeed({
     calendars,

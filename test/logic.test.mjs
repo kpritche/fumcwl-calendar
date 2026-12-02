@@ -142,6 +142,7 @@ test('month grid: Featured as bars, weekly folded to a count, a picked day lists
   assert.deepEqual(picked.month.pickedEvents.map((e) => e.title), ['Sunday Class', 'Sunday Worship']);
   const jan = deriveView(feed, after({ type: 'month', value: '2027-01' }), TODAY);
   assert.deepEqual([jan.month.heading, jan.month.prev, jan.month.next, jan.month.picked], ['January 2027', '2026-12', '', '2027-01-09']);
+  assert.deepEqual(['2027-01-08', '2027-01-09', '2027-01-10', '2027-01-11'].map((d) => jan.month.cells.find((c) => c.date === d)?.total), [0, 1, 1, 0], 'a two-day event fills both days');
   assert.equal(deriveView(feed, after({ type: 'month', value: '2031-05' }), TODAY).month.key, '2026-12', 'a month outside the feed falls back');
 });
 

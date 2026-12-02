@@ -7,10 +7,7 @@ on:
     - cron: '7,37 * * * *' # twice an hour, off the top of the hour when GitHub is busiest
   workflow_dispatch:
 
-permissions:
-  contents: write # only for the monthly heartbeat commit below
-  pages: write
-  id-token: write
+permissions: {}
 
 concurrency:
   group: pages
@@ -20,11 +17,17 @@ jobs:
   publish:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       # A commit that breaks a rule never reaches the church site.
       - name: Check the rules
@@ -64,10 +67,18 @@ jobs:
         id: deploy
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
 
-      # GitHub switches off schedules in public repositories that see no activity
-      # for 60 days. One small commit a month keeps this one running.
-      - name: Heartbeat
-        if: github.event_name == 'schedule'
+  # GitHub switches off schedules in public repositories that see no activity
+  # for 60 days. One small commit a month keeps this one running. It is the only
+  # job that may write to the repository, and it never sees the Planning Center token.
+  heartbeat:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Commit once a month
         run: |
           last=$(git log -1 --format=%ct)
           if [ $(( $(date +%s) - last )) -gt $(( 30 * 86400 )) ]; then

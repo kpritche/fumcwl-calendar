@@ -22,6 +22,7 @@ export function pcoClient({ appId, secret, fetchImpl = fetch }) {
       const response = await fetchImpl(url, {
         method: 'GET',
         headers: { Authorization: auth, Accept: 'application/json' },
+        redirect: 'error', // never carry the token to wherever a redirect points
         signal: AbortSignal.timeout(30000),
       });
       if (response.status === 429 && attempt < MAX_TRIES) {

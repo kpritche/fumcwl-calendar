@@ -7,6 +7,8 @@
  * Sunday band and highlights are all read from what PCO put in the feed.
  */
 
+import { addDays, localParts } from '../../shared/dates.mjs';
+
 /** A feed older than this is not shown as current. */
 export const STALE_AFTER_DAYS = 3;
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August',
@@ -26,23 +28,10 @@ export function initialState() {
 }
 
 /** Today's date where the church is, whatever zone the visitor is in. @param {Date} now @param {string} tz */
-export function todayIn(now, tz) {
-  const parts = new Intl.DateTimeFormat('en-CA', { timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit' })
-    .formatToParts(now);
-  /** @type {Record<string, string>} */
-  const p = {};
-  for (const part of parts) p[part.type] = part.value;
-  return `${p.year}-${p.month}-${p.day}`;
-}
+export const todayIn = (now, tz) => localParts(now, tz).date;
 
 /** @param {string} date */
 const utc = (date) => new Date(`${date}T00:00:00Z`);
-/** @param {string} date @param {number} n */
-export function addDays(date, n) {
-  const d = utc(date);
-  d.setUTCDate(d.getUTCDate() + n);
-  return d.toISOString().slice(0, 10);
-}
 /** 0 = Sunday. @param {string} date */
 export const weekday = (date) => utc(date).getUTCDay();
 /** @param {string} date */
@@ -193,7 +182,10 @@ export function deriveView(feed, state, today) {
   const gridEnd = addDays(monthEnd, 6 - weekday(monthEnd));
   /** @type {Map<string, FeedEvent[]>} */
   const byDate = new Map();
-  for (const e of kept) byDate.set(e.date, [...(byDate.get(e.date) || []), e]);
+  // A multi-day event sits on every day it covers.
+  for (const e of kept) {
+    for (let d = e.date; d <= (e.endDate || e.date); d = addDays(d, 1)) byDate.set(d, [...(byDate.get(d) || []), e]);
+  }
   const firstWithEvents = [...byDate.keys()].filter((d) => d.slice(0, 7) === month && d >= today).sort()[0];
   const picked = state.day && state.day.slice(0, 7) === month ? state.day
     : month === firstMonth ? today : firstWithEvents || '';

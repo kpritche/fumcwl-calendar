@@ -97,6 +97,21 @@ test('a link that is not https is dropped', () => {
   assert.equal(buildFeed(bad).feed.events[0].url, '');
 });
 
+test('a link cannot smuggle a new line into the subscription file', () => {
+  const bad = input();
+  bad.instancePages = [{ data: [instance('x', 'e', '2026-12-05T15:00:00Z', '2026-12-05T16:00:00Z', { church_center_url: 'https://example.com/a\r\nATTENDEE:mailto:x@example.com' })], included: [event('e', '1')] }];
+  const out = buildFeed(bad);
+  assert.equal(out.feed.events[0].url, '');
+  assert.equal(out.ics.includes('ATTENDEE'), false);
+});
+
+test('subscription UIDs do not depend on what else is in the feed', () => {
+  const noLinks = input();
+  noLinks.instancePages = [{ data: [instance('x', 'e', '2026-12-05T15:00:00Z', '2026-12-05T16:00:00Z', { church_center_url: null })], included: [event('e', '1')] }];
+  assert.ok(buildFeed(noLinks).ics.includes('UID:pco-x@planningcenteronline.com'));
+  assert.ok(ics.includes('UID:pco-w0@planningcenteronline.com'));
+});
+
 test('the subscription file is valid iCalendar and leaves out calendars that start hidden', () => {
   const lines = ics.split('\r\n');
   assert.equal(lines[0], 'BEGIN:VCALENDAR');

@@ -7,8 +7,8 @@ X-WR-CALNAME:First United Methodist Church
 REFRESH-INTERVAL;VALUE=DURATION:PT1H
 X-PUBLISHED-TTL:PT1H
 BEGIN:VEVENT
-UID:pco-226292350@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-226292350@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20261202T193000Z
 DTEND:20261202T203000Z
 SUMMARY:Bridge players
@@ -17,8 +17,8 @@ LOCATION:First United Methodist Church West Lafayette - 1700 Mitch Daniels
 URL:https://fumcwl.churchcenter.com/calendar/event/226292350
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-227310232@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-227310232@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20261202T231500Z
 DTEND:20261203T001000Z
 SUMMARY:Bell Choir Rehearsal
@@ -27,16 +27,16 @@ LOCATION:First United Methodist Church West Lafayette - 1700 Mitch Daniels
 URL:https://fumcwl.churchcenter.com/calendar/event/227310232
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-227299389@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-227299389@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20261203T001500Z
 DTEND:20261203T013000Z
 SUMMARY:Chancel Choir Rehearsal
 URL:https://fumcwl.churchcenter.com/calendar/event/227299389
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-211563625@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-211563625@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20261203T003000Z
 DTEND:20261203T023000Z
 SUMMARY:DKUMC Worship
@@ -45,8 +45,8 @@ LOCATION:First United Methodist Church West Lafayette - 1700 Mitch Daniels
 URL:https://fumcwl.churchcenter.com/calendar/event/211563625
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-229426750@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-229426750@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20261204T200000Z
 DTEND:20261205T170000Z
 SUMMARY:Breakfast with Santa
@@ -55,8 +55,8 @@ LOCATION:First United Methodist Church West Lafayette - 1700 Mitch Daniels
 URL:https://fumcwl.churchcenter.com/calendar/event/229426750
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-225296576@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-225296576@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20261204T220000Z
 DTEND:20261205T043000Z
 SUMMARY:Scouts overnighter
@@ -65,8 +65,8 @@ LOCATION:First United Methodist Church West Lafayette - 1700 Mitch Daniels
 URL:https://fumcwl.churchcenter.com/calendar/event/225296576
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-211745396@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-211745396@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20261205T140000Z
 DTEND:20261205T153000Z
 SUMMARY:DKUMC Praise & Worship practice
@@ -75,8 +75,8 @@ LOCATION:First United Methodist Church West Lafayette - 1700 Mitch Daniels
 URL:https://fumcwl.churchcenter.com/calendar/event/211745396
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-225296577@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-225296577@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20261205T220000Z
 DTEND:20261206T043000Z
 SUMMARY:Scouts overnighter
@@ -85,8 +85,8 @@ LOCATION:First United Methodist Church West Lafayette - 1700 Mitch Daniels
 URL:https://fumcwl.churchcenter.com/calendar/event/225296577
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-211684748@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-211684748@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20261206T150000Z
 DTEND:20261206T160000Z
 SUMMARY:Adult Sunday School Class
@@ -95,16 +95,16 @@ LOCATION:First United Methodist Church West Lafayette - 1700 Mitch Daniels
 URL:https://fumcwl.churchcenter.com/calendar/event/211684748
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-211685041@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-211685041@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20261206T150000Z
 DTEND:20261206T160000Z
 SUMMARY:Children's Sunday School
 URL:https://fumcwl.churchcenter.com/calendar/event/211685041
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-237628659@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-237628659@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20261206T160000Z
 DTEND:20261206T170000Z
 SUMMARY:FUMC Worship Service
@@ -113,8 +113,8 @@ LOCATION:First United Methodist Church West Lafayette - 1700 Mitch Daniels
 URL:https://fumcwl.churchcenter.com/calendar/event/237628659
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-239217970@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-239217970@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20261206T180000Z
 DTEND:20261206T193000Z
 SUMMARY:DKUMC Sunday School
@@ -123,8 +123,8 @@ LOCATION:First United Methodist Church West Lafayette - 1700 Mitch Daniels
 URL:https://fumcwl.churchcenter.com/calendar/event/239217970
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-211686082@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-211686082@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20261206T193000Z
 DTEND:20261206T203000Z
 SUMMARY:DKUMC Meal
@@ -133,8 +133,8 @@ LOCATION:First United Methodist Church West Lafayette - 1700 Mitch Daniels
 URL:https://fumcwl.churchcenter.com/calendar/event/211686082
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-211686933@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-211686933@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20261206T200000Z
 DTEND:20261206T230000Z
 SUMMARY:DKUMC meeting-Council
@@ -143,8 +143,8 @@ LOCATION:First United Methodist Church West Lafayette - 1700 Mitch Daniels
 URL:https://fumcwl.churchcenter.com/calendar/event/211686933
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-226292351@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-226292351@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20261209T193000Z
 DTEND:20261209T203000Z
 SUMMARY:Bridge players
@@ -153,8 +153,8 @@ LOCATION:First United Methodist Church West Lafayette - 1700 Mitch Daniels
 URL:https://fumcwl.churchcenter.com/calendar/event/226292351
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-227310233@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-227310233@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20261209T231500Z
 DTEND:20261210T001000Z
 SUMMARY:Bell Choir Rehearsal
@@ -163,16 +163,16 @@ LOCATION:First United Methodist Church West Lafayette - 1700 Mitch Daniels
 URL:https://fumcwl.churchcenter.com/calendar/event/227310233
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-227299390@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-227299390@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20261210T001500Z
 DTEND:20261210T013000Z
 SUMMARY:Chancel Choir Rehearsal
 URL:https://fumcwl.churchcenter.com/calendar/event/227299390
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-211563626@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-211563626@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20261210T003000Z
 DTEND:20261210T023000Z
 SUMMARY:DKUMC Worship
@@ -181,8 +181,8 @@ LOCATION:First United Methodist Church West Lafayette - 1700 Mitch Daniels
 URL:https://fumcwl.churchcenter.com/calendar/event/211563626
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-218871556@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-218871556@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20261210T170000Z
 DTEND:20261211T043000Z
 SUMMARY:LUM Jubilee Set up
@@ -191,8 +191,8 @@ LOCATION:First United Methodist Church West Lafayette - 1700 Mitch Daniels
 URL:https://fumcwl.churchcenter.com/calendar/event/218871556
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-218871522@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-218871522@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20261212T130000Z
 DTEND:20261212T170000Z
 SUMMARY:LUM Jubilee
@@ -201,8 +201,8 @@ LOCATION:First United Methodist Church West Lafayette - 1700 Mitch Daniels
 URL:https://fumcwl.churchcenter.com/calendar/event/218871522
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-211745397@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-211745397@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20261212T140000Z
 DTEND:20261212T153000Z
 SUMMARY:DKUMC Praise & Worship practice
@@ -211,8 +211,8 @@ LOCATION:First United Methodist Church West Lafayette - 1700 Mitch Daniels
 URL:https://fumcwl.churchcenter.com/calendar/event/211745397
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-211684749@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-211684749@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20261213T150000Z
 DTEND:20261213T160000Z
 SUMMARY:Adult Sunday School Class
@@ -221,16 +221,16 @@ LOCATION:First United Methodist Church West Lafayette - 1700 Mitch Daniels
 URL:https://fumcwl.churchcenter.com/calendar/event/211684749
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-211685042@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-211685042@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20261213T150000Z
 DTEND:20261213T160000Z
 SUMMARY:Children's Sunday School
 URL:https://fumcwl.churchcenter.com/calendar/event/211685042
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-237628660@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-237628660@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20261213T160000Z
 DTEND:20261213T170000Z
 SUMMARY:FUMC Worship Service
@@ -239,8 +239,8 @@ LOCATION:First United Methodist Church West Lafayette - 1700 Mitch Daniels
 URL:https://fumcwl.churchcenter.com/calendar/event/237628660
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-239217971@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-239217971@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20261213T180000Z
 DTEND:20261213T193000Z
 SUMMARY:DKUMC Sunday School
@@ -249,8 +249,8 @@ LOCATION:First United Methodist Church West Lafayette - 1700 Mitch Daniels
 URL:https://fumcwl.churchcenter.com/calendar/event/239217971
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-211686083@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-211686083@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20261213T193000Z
 DTEND:20261213T203000Z
 SUMMARY:DKUMC Meal
@@ -259,8 +259,8 @@ LOCATION:First United Methodist Church West Lafayette - 1700 Mitch Daniels
 URL:https://fumcwl.churchcenter.com/calendar/event/211686083
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-211687079@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-211687079@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20261213T200000Z
 DTEND:20261213T230000Z
 SUMMARY:DKUMC meeting-Discipleship Training
@@ -269,8 +269,8 @@ LOCATION:First United Methodist Church West Lafayette - 1700 Mitch Daniels
 URL:https://fumcwl.churchcenter.com/calendar/event/211687079
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-239061703@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-239061703@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20261215T220000Z
 DTEND:20261216T000000Z
 SUMMARY:VNS Christmas Concert
@@ -279,8 +279,8 @@ LOCATION:First United Methodist Church West Lafayette - 1700 Mitch Daniels
 URL:https://fumcwl.churchcenter.com/calendar/event/239061703
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-226292352@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-226292352@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20261216T193000Z
 DTEND:20261216T203000Z
 SUMMARY:Bridge players
@@ -289,8 +289,8 @@ LOCATION:First United Methodist Church West Lafayette - 1700 Mitch Daniels
 URL:https://fumcwl.churchcenter.com/calendar/event/226292352
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-227310234@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-227310234@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20261216T231500Z
 DTEND:20261217T001000Z
 SUMMARY:Bell Choir Rehearsal
@@ -299,16 +299,16 @@ LOCATION:First United Methodist Church West Lafayette - 1700 Mitch Daniels
 URL:https://fumcwl.churchcenter.com/calendar/event/227310234
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-227299391@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-227299391@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20261217T001500Z
 DTEND:20261217T013000Z
 SUMMARY:Chancel Choir Rehearsal
 URL:https://fumcwl.churchcenter.com/calendar/event/227299391
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-211563627@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-211563627@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20261217T003000Z
 DTEND:20261217T023000Z
 SUMMARY:DKUMC Worship
@@ -317,8 +317,8 @@ LOCATION:First United Methodist Church West Lafayette - 1700 Mitch Daniels
 URL:https://fumcwl.churchcenter.com/calendar/event/211563627
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-211745398@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-211745398@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20261219T140000Z
 DTEND:20261219T153000Z
 SUMMARY:DKUMC Praise & Worship practice
@@ -327,8 +327,8 @@ LOCATION:First United Methodist Church West Lafayette - 1700 Mitch Daniels
 URL:https://fumcwl.churchcenter.com/calendar/event/211745398
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-211684750@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-211684750@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20261220T150000Z
 DTEND:20261220T160000Z
 SUMMARY:Adult Sunday School Class
@@ -337,16 +337,16 @@ LOCATION:First United Methodist Church West Lafayette - 1700 Mitch Daniels
 URL:https://fumcwl.churchcenter.com/calendar/event/211684750
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-211685043@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-211685043@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20261220T150000Z
 DTEND:20261220T160000Z
 SUMMARY:Children's Sunday School
 URL:https://fumcwl.churchcenter.com/calendar/event/211685043
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-237628661@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-237628661@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20261220T160000Z
 DTEND:20261220T170000Z
 SUMMARY:FUMC Worship Service
@@ -355,8 +355,8 @@ LOCATION:First United Methodist Church West Lafayette - 1700 Mitch Daniels
 URL:https://fumcwl.churchcenter.com/calendar/event/237628661
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-239217972@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-239217972@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20261220T180000Z
 DTEND:20261220T193000Z
 SUMMARY:DKUMC Sunday School
@@ -365,8 +365,8 @@ LOCATION:First United Methodist Church West Lafayette - 1700 Mitch Daniels
 URL:https://fumcwl.churchcenter.com/calendar/event/239217972
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-211686084@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-211686084@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20261220T193000Z
 DTEND:20261220T203000Z
 SUMMARY:DKUMC Meal
@@ -375,16 +375,16 @@ LOCATION:First United Methodist Church West Lafayette - 1700 Mitch Daniels
 URL:https://fumcwl.churchcenter.com/calendar/event/211686084
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-211686510@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-211686510@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20261220T200000Z
 DTEND:20261220T230000Z
 SUMMARY:DKUMC Meeting-Newcomer welcoming
 URL:https://fumcwl.churchcenter.com/calendar/event/211686510
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-211556408@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-211556408@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20261222T000000Z
 DTEND:20261222T020000Z
 SUMMARY:Governance Board Meeting
@@ -393,8 +393,8 @@ LOCATION:First United Methodist Church West Lafayette - 1700 Mitch Daniels
 URL:https://fumcwl.churchcenter.com/calendar/event/211556408
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-226292353@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-226292353@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20261223T193000Z
 DTEND:20261223T203000Z
 SUMMARY:Bridge players
@@ -403,8 +403,8 @@ LOCATION:First United Methodist Church West Lafayette - 1700 Mitch Daniels
 URL:https://fumcwl.churchcenter.com/calendar/event/226292353
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-227310235@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-227310235@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20261223T231500Z
 DTEND:20261224T001000Z
 SUMMARY:Bell Choir Rehearsal
@@ -413,16 +413,16 @@ LOCATION:First United Methodist Church West Lafayette - 1700 Mitch Daniels
 URL:https://fumcwl.churchcenter.com/calendar/event/227310235
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-227299392@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-227299392@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20261224T001500Z
 DTEND:20261224T013000Z
 SUMMARY:Chancel Choir Rehearsal
 URL:https://fumcwl.churchcenter.com/calendar/event/227299392
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-211563628@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-211563628@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20261224T003000Z
 DTEND:20261224T023000Z
 SUMMARY:DKUMC Worship
@@ -431,16 +431,16 @@ LOCATION:First United Methodist Church West Lafayette - 1700 Mitch Daniels
 URL:https://fumcwl.churchcenter.com/calendar/event/211563628
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-237630203@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-237630203@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20261225T000000Z
 DTEND:20261225T010000Z
 SUMMARY:Christmas Eve Candle Light Service
 URL:https://fumcwl.churchcenter.com/calendar/event/237630203
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-211745399@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-211745399@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20261226T140000Z
 DTEND:20261226T153000Z
 SUMMARY:DKUMC Praise & Worship practice
@@ -449,8 +449,8 @@ LOCATION:First United Methodist Church West Lafayette - 1700 Mitch Daniels
 URL:https://fumcwl.churchcenter.com/calendar/event/211745399
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-211684751@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-211684751@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20261227T150000Z
 DTEND:20261227T160000Z
 SUMMARY:Adult Sunday School Class
@@ -459,16 +459,16 @@ LOCATION:First United Methodist Church West Lafayette - 1700 Mitch Daniels
 URL:https://fumcwl.churchcenter.com/calendar/event/211684751
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-211685044@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-211685044@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20261227T150000Z
 DTEND:20261227T160000Z
 SUMMARY:Children's Sunday School
 URL:https://fumcwl.churchcenter.com/calendar/event/211685044
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-237628662@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-237628662@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20261227T160000Z
 DTEND:20261227T170000Z
 SUMMARY:FUMC Worship Service
@@ -477,8 +477,8 @@ LOCATION:First United Methodist Church West Lafayette - 1700 Mitch Daniels
 URL:https://fumcwl.churchcenter.com/calendar/event/237628662
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-239217973@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-239217973@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20261227T180000Z
 DTEND:20261227T193000Z
 SUMMARY:DKUMC Sunday School
@@ -487,8 +487,8 @@ LOCATION:First United Methodist Church West Lafayette - 1700 Mitch Daniels
 URL:https://fumcwl.churchcenter.com/calendar/event/239217973
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-211686085@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-211686085@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20261227T193000Z
 DTEND:20261227T203000Z
 SUMMARY:DKUMC Meal
@@ -497,8 +497,8 @@ LOCATION:First United Methodist Church West Lafayette - 1700 Mitch Daniels
 URL:https://fumcwl.churchcenter.com/calendar/event/211686085
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-211686742@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-211686742@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20261227T200000Z
 DTEND:20261227T230000Z
 SUMMARY:DKUMC meeting-Discipleship Training
@@ -507,8 +507,8 @@ LOCATION:First United Methodist Church West Lafayette - 1700 Mitch Daniels
 URL:https://fumcwl.churchcenter.com/calendar/event/211686742
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-226292354@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-226292354@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20261230T193000Z
 DTEND:20261230T203000Z
 SUMMARY:Bridge players
@@ -517,8 +517,8 @@ LOCATION:First United Methodist Church West Lafayette - 1700 Mitch Daniels
 URL:https://fumcwl.churchcenter.com/calendar/event/226292354
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-227310236@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-227310236@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20261230T231500Z
 DTEND:20261231T001000Z
 SUMMARY:Bell Choir Rehearsal
@@ -527,8 +527,8 @@ LOCATION:First United Methodist Church West Lafayette - 1700 Mitch Daniels
 URL:https://fumcwl.churchcenter.com/calendar/event/227310236
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-211563629@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-211563629@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20261231T003000Z
 DTEND:20261231T023000Z
 SUMMARY:DKUMC Worship
@@ -537,8 +537,8 @@ LOCATION:First United Methodist Church West Lafayette - 1700 Mitch Daniels
 URL:https://fumcwl.churchcenter.com/calendar/event/211563629
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-211745400@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-211745400@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20270102T140000Z
 DTEND:20270102T153000Z
 SUMMARY:DKUMC Praise & Worship practice
@@ -547,8 +547,8 @@ LOCATION:First United Methodist Church West Lafayette - 1700 Mitch Daniels
 URL:https://fumcwl.churchcenter.com/calendar/event/211745400
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-211684752@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-211684752@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20270103T150000Z
 DTEND:20270103T160000Z
 SUMMARY:Adult Sunday School Class
@@ -557,16 +557,16 @@ LOCATION:First United Methodist Church West Lafayette - 1700 Mitch Daniels
 URL:https://fumcwl.churchcenter.com/calendar/event/211684752
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-211685045@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-211685045@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20270103T150000Z
 DTEND:20270103T160000Z
 SUMMARY:Children's Sunday School
 URL:https://fumcwl.churchcenter.com/calendar/event/211685045
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-237628663@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-237628663@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20270103T160000Z
 DTEND:20270103T170000Z
 SUMMARY:FUMC Worship Service
@@ -575,8 +575,8 @@ LOCATION:First United Methodist Church West Lafayette - 1700 Mitch Daniels
 URL:https://fumcwl.churchcenter.com/calendar/event/237628663
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-239217974@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-239217974@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20270103T180000Z
 DTEND:20270103T193000Z
 SUMMARY:DKUMC Sunday School
@@ -585,8 +585,8 @@ LOCATION:First United Methodist Church West Lafayette - 1700 Mitch Daniels
 URL:https://fumcwl.churchcenter.com/calendar/event/239217974
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-211686086@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-211686086@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20270103T193000Z
 DTEND:20270103T203000Z
 SUMMARY:DKUMC Meal
@@ -595,8 +595,8 @@ LOCATION:First United Methodist Church West Lafayette - 1700 Mitch Daniels
 URL:https://fumcwl.churchcenter.com/calendar/event/211686086
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-211686934@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-211686934@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20270103T200000Z
 DTEND:20270103T230000Z
 SUMMARY:DKUMC meeting-Council
@@ -605,8 +605,8 @@ LOCATION:First United Methodist Church West Lafayette - 1700 Mitch Daniels
 URL:https://fumcwl.churchcenter.com/calendar/event/211686934
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-226292355@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-226292355@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20270106T193000Z
 DTEND:20270106T203000Z
 SUMMARY:Bridge players
@@ -615,8 +615,8 @@ LOCATION:First United Methodist Church West Lafayette - 1700 Mitch Daniels
 URL:https://fumcwl.churchcenter.com/calendar/event/226292355
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-227310237@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-227310237@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20270106T231500Z
 DTEND:20270107T001000Z
 SUMMARY:Bell Choir Rehearsal
@@ -625,16 +625,16 @@ LOCATION:First United Methodist Church West Lafayette - 1700 Mitch Daniels
 URL:https://fumcwl.churchcenter.com/calendar/event/227310237
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-227299394@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-227299394@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20270107T001500Z
 DTEND:20270107T013000Z
 SUMMARY:Chancel Choir Rehearsal
 URL:https://fumcwl.churchcenter.com/calendar/event/227299394
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-211563630@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-211563630@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20270107T003000Z
 DTEND:20270107T023000Z
 SUMMARY:DKUMC Worship
@@ -643,8 +643,8 @@ LOCATION:First United Methodist Church West Lafayette - 1700 Mitch Daniels
 URL:https://fumcwl.churchcenter.com/calendar/event/211563630
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-211745401@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-211745401@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20270109T140000Z
 DTEND:20270109T153000Z
 SUMMARY:DKUMC Praise & Worship practice
@@ -653,8 +653,8 @@ LOCATION:First United Methodist Church West Lafayette - 1700 Mitch Daniels
 URL:https://fumcwl.churchcenter.com/calendar/event/211745401
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-211684753@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-211684753@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20270110T150000Z
 DTEND:20270110T160000Z
 SUMMARY:Adult Sunday School Class
@@ -663,16 +663,16 @@ LOCATION:First United Methodist Church West Lafayette - 1700 Mitch Daniels
 URL:https://fumcwl.churchcenter.com/calendar/event/211684753
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-211685046@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-211685046@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20270110T150000Z
 DTEND:20270110T160000Z
 SUMMARY:Children's Sunday School
 URL:https://fumcwl.churchcenter.com/calendar/event/211685046
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-237628664@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-237628664@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20270110T160000Z
 DTEND:20270110T170000Z
 SUMMARY:FUMC Worship Service
@@ -681,8 +681,8 @@ LOCATION:First United Methodist Church West Lafayette - 1700 Mitch Daniels
 URL:https://fumcwl.churchcenter.com/calendar/event/237628664
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-239217975@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-239217975@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20270110T180000Z
 DTEND:20270110T193000Z
 SUMMARY:DKUMC Sunday School
@@ -691,8 +691,8 @@ LOCATION:First United Methodist Church West Lafayette - 1700 Mitch Daniels
 URL:https://fumcwl.churchcenter.com/calendar/event/239217975
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-211686087@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-211686087@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20270110T193000Z
 DTEND:20270110T203000Z
 SUMMARY:DKUMC Meal
@@ -701,8 +701,8 @@ LOCATION:First United Methodist Church West Lafayette - 1700 Mitch Daniels
 URL:https://fumcwl.churchcenter.com/calendar/event/211686087
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-211687080@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-211687080@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20270110T200000Z
 DTEND:20270110T230000Z
 SUMMARY:DKUMC meeting-Discipleship Training
@@ -711,8 +711,8 @@ LOCATION:First United Methodist Church West Lafayette - 1700 Mitch Daniels
 URL:https://fumcwl.churchcenter.com/calendar/event/211687080
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-226292356@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-226292356@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20270113T193000Z
 DTEND:20270113T203000Z
 SUMMARY:Bridge players
@@ -721,8 +721,8 @@ LOCATION:First United Methodist Church West Lafayette - 1700 Mitch Daniels
 URL:https://fumcwl.churchcenter.com/calendar/event/226292356
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-227310238@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-227310238@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20270113T231500Z
 DTEND:20270114T001000Z
 SUMMARY:Bell Choir Rehearsal
@@ -731,16 +731,16 @@ LOCATION:First United Methodist Church West Lafayette - 1700 Mitch Daniels
 URL:https://fumcwl.churchcenter.com/calendar/event/227310238
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-227299395@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-227299395@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20270114T001500Z
 DTEND:20270114T013000Z
 SUMMARY:Chancel Choir Rehearsal
 URL:https://fumcwl.churchcenter.com/calendar/event/227299395
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-211563631@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-211563631@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20270114T003000Z
 DTEND:20270114T023000Z
 SUMMARY:DKUMC Worship
@@ -749,8 +749,8 @@ LOCATION:First United Methodist Church West Lafayette - 1700 Mitch Daniels
 URL:https://fumcwl.churchcenter.com/calendar/event/211563631
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-211745402@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-211745402@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20270116T140000Z
 DTEND:20270116T153000Z
 SUMMARY:DKUMC Praise & Worship practice
@@ -759,8 +759,8 @@ LOCATION:First United Methodist Church West Lafayette - 1700 Mitch Daniels
 URL:https://fumcwl.churchcenter.com/calendar/event/211745402
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-211684754@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-211684754@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20270117T150000Z
 DTEND:20270117T160000Z
 SUMMARY:Adult Sunday School Class
@@ -769,16 +769,16 @@ LOCATION:First United Methodist Church West Lafayette - 1700 Mitch Daniels
 URL:https://fumcwl.churchcenter.com/calendar/event/211684754
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-211685047@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-211685047@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20270117T150000Z
 DTEND:20270117T160000Z
 SUMMARY:Children's Sunday School
 URL:https://fumcwl.churchcenter.com/calendar/event/211685047
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-237628665@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-237628665@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20270117T160000Z
 DTEND:20270117T170000Z
 SUMMARY:FUMC Worship Service
@@ -787,8 +787,8 @@ LOCATION:First United Methodist Church West Lafayette - 1700 Mitch Daniels
 URL:https://fumcwl.churchcenter.com/calendar/event/237628665
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-239217976@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-239217976@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20270117T180000Z
 DTEND:20270117T193000Z
 SUMMARY:DKUMC Sunday School
@@ -797,8 +797,8 @@ LOCATION:First United Methodist Church West Lafayette - 1700 Mitch Daniels
 URL:https://fumcwl.churchcenter.com/calendar/event/239217976
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-211686088@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-211686088@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20270117T193000Z
 DTEND:20270117T203000Z
 SUMMARY:DKUMC Meal
@@ -807,16 +807,16 @@ LOCATION:First United Methodist Church West Lafayette - 1700 Mitch Daniels
 URL:https://fumcwl.churchcenter.com/calendar/event/211686088
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-211686511@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-211686511@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20270117T200000Z
 DTEND:20270117T230000Z
 SUMMARY:DKUMC Meeting-Newcomer welcoming
 URL:https://fumcwl.churchcenter.com/calendar/event/211686511
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-211556409@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-211556409@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20270119T000000Z
 DTEND:20270119T020000Z
 SUMMARY:Governance Board Meeting
@@ -825,8 +825,8 @@ LOCATION:First United Methodist Church West Lafayette - 1700 Mitch Daniels
 URL:https://fumcwl.churchcenter.com/calendar/event/211556409
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-226292357@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-226292357@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20270120T193000Z
 DTEND:20270120T203000Z
 SUMMARY:Bridge players
@@ -835,8 +835,8 @@ LOCATION:First United Methodist Church West Lafayette - 1700 Mitch Daniels
 URL:https://fumcwl.churchcenter.com/calendar/event/226292357
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-227310239@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-227310239@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20270120T231500Z
 DTEND:20270121T001000Z
 SUMMARY:Bell Choir Rehearsal
@@ -845,16 +845,16 @@ LOCATION:First United Methodist Church West Lafayette - 1700 Mitch Daniels
 URL:https://fumcwl.churchcenter.com/calendar/event/227310239
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-227299396@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-227299396@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20270121T001500Z
 DTEND:20270121T013000Z
 SUMMARY:Chancel Choir Rehearsal
 URL:https://fumcwl.churchcenter.com/calendar/event/227299396
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-211563632@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-211563632@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20270121T003000Z
 DTEND:20270121T023000Z
 SUMMARY:DKUMC Worship
@@ -863,8 +863,8 @@ LOCATION:First United Methodist Church West Lafayette - 1700 Mitch Daniels
 URL:https://fumcwl.churchcenter.com/calendar/event/211563632
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-211745403@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-211745403@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20270123T140000Z
 DTEND:20270123T153000Z
 SUMMARY:DKUMC Praise & Worship practice
@@ -873,8 +873,8 @@ LOCATION:First United Methodist Church West Lafayette - 1700 Mitch Daniels
 URL:https://fumcwl.churchcenter.com/calendar/event/211745403
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-211684755@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-211684755@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20270124T150000Z
 DTEND:20270124T160000Z
 SUMMARY:Adult Sunday School Class
@@ -883,16 +883,16 @@ LOCATION:First United Methodist Church West Lafayette - 1700 Mitch Daniels
 URL:https://fumcwl.churchcenter.com/calendar/event/211684755
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-211685048@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-211685048@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20270124T150000Z
 DTEND:20270124T160000Z
 SUMMARY:Children's Sunday School
 URL:https://fumcwl.churchcenter.com/calendar/event/211685048
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-237628666@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-237628666@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20270124T160000Z
 DTEND:20270124T170000Z
 SUMMARY:FUMC Worship Service
@@ -901,8 +901,8 @@ LOCATION:First United Methodist Church West Lafayette - 1700 Mitch Daniels
 URL:https://fumcwl.churchcenter.com/calendar/event/237628666
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-239217977@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-239217977@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20270124T180000Z
 DTEND:20270124T193000Z
 SUMMARY:DKUMC Sunday School
@@ -911,8 +911,8 @@ LOCATION:First United Methodist Church West Lafayette - 1700 Mitch Daniels
 URL:https://fumcwl.churchcenter.com/calendar/event/239217977
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-211686089@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-211686089@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20270124T193000Z
 DTEND:20270124T203000Z
 SUMMARY:DKUMC Meal
@@ -921,8 +921,8 @@ LOCATION:First United Methodist Church West Lafayette - 1700 Mitch Daniels
 URL:https://fumcwl.churchcenter.com/calendar/event/211686089
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-211686743@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-211686743@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20270124T200000Z
 DTEND:20270124T230000Z
 SUMMARY:DKUMC meeting-Discipleship Training
@@ -931,8 +931,8 @@ LOCATION:First United Methodist Church West Lafayette - 1700 Mitch Daniels
 URL:https://fumcwl.churchcenter.com/calendar/event/211686743
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-226292358@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-226292358@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20270127T193000Z
 DTEND:20270127T203000Z
 SUMMARY:Bridge players
@@ -941,8 +941,8 @@ LOCATION:First United Methodist Church West Lafayette - 1700 Mitch Daniels
 URL:https://fumcwl.churchcenter.com/calendar/event/226292358
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-227310240@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-227310240@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20270127T231500Z
 DTEND:20270128T001000Z
 SUMMARY:Bell Choir Rehearsal
@@ -951,16 +951,16 @@ LOCATION:First United Methodist Church West Lafayette - 1700 Mitch Daniels
 URL:https://fumcwl.churchcenter.com/calendar/event/227310240
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-227299397@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-227299397@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20270128T001500Z
 DTEND:20270128T013000Z
 SUMMARY:Chancel Choir Rehearsal
 URL:https://fumcwl.churchcenter.com/calendar/event/227299397
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-211563633@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-211563633@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20270128T003000Z
 DTEND:20270128T023000Z
 SUMMARY:DKUMC Worship
@@ -969,8 +969,8 @@ LOCATION:First United Methodist Church West Lafayette - 1700 Mitch Daniels
 URL:https://fumcwl.churchcenter.com/calendar/event/211563633
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-211745404@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-211745404@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20270130T140000Z
 DTEND:20270130T153000Z
 SUMMARY:DKUMC Praise & Worship practice
@@ -979,8 +979,8 @@ LOCATION:First United Methodist Church West Lafayette - 1700 Mitch Daniels
 URL:https://fumcwl.churchcenter.com/calendar/event/211745404
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-211684756@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-211684756@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20270131T150000Z
 DTEND:20270131T160000Z
 SUMMARY:Adult Sunday School Class
@@ -989,16 +989,16 @@ LOCATION:First United Methodist Church West Lafayette - 1700 Mitch Daniels
 URL:https://fumcwl.churchcenter.com/calendar/event/211684756
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-211685049@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-211685049@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20270131T150000Z
 DTEND:20270131T160000Z
 SUMMARY:Children's Sunday School
 URL:https://fumcwl.churchcenter.com/calendar/event/211685049
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-237628667@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-237628667@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20270131T160000Z
 DTEND:20270131T170000Z
 SUMMARY:FUMC Worship Service
@@ -1007,8 +1007,8 @@ LOCATION:First United Methodist Church West Lafayette - 1700 Mitch Daniels
 URL:https://fumcwl.churchcenter.com/calendar/event/237628667
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-239217978@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-239217978@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20270131T180000Z
 DTEND:20270131T193000Z
 SUMMARY:DKUMC Sunday School
@@ -1017,8 +1017,8 @@ LOCATION:First United Methodist Church West Lafayette - 1700 Mitch Daniels
 URL:https://fumcwl.churchcenter.com/calendar/event/239217978
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-211686090@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-211686090@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20270131T193000Z
 DTEND:20270131T203000Z
 SUMMARY:DKUMC Meal
@@ -1027,8 +1027,8 @@ LOCATION:First United Methodist Church West Lafayette - 1700 Mitch Daniels
 URL:https://fumcwl.churchcenter.com/calendar/event/211686090
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-226292359@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-226292359@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20270203T193000Z
 DTEND:20270203T203000Z
 SUMMARY:Bridge players
@@ -1037,8 +1037,8 @@ LOCATION:First United Methodist Church West Lafayette - 1700 Mitch Daniels
 URL:https://fumcwl.churchcenter.com/calendar/event/226292359
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-227310241@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-227310241@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20270203T231500Z
 DTEND:20270204T001000Z
 SUMMARY:Bell Choir Rehearsal
@@ -1047,16 +1047,16 @@ LOCATION:First United Methodist Church West Lafayette - 1700 Mitch Daniels
 URL:https://fumcwl.churchcenter.com/calendar/event/227310241
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-227299398@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-227299398@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20270204T001500Z
 DTEND:20270204T013000Z
 SUMMARY:Chancel Choir Rehearsal
 URL:https://fumcwl.churchcenter.com/calendar/event/227299398
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-211563634@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-211563634@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20270204T003000Z
 DTEND:20270204T023000Z
 SUMMARY:DKUMC Worship
@@ -1065,8 +1065,8 @@ LOCATION:First United Methodist Church West Lafayette - 1700 Mitch Daniels
 URL:https://fumcwl.churchcenter.com/calendar/event/211563634
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-211745405@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-211745405@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20270206T140000Z
 DTEND:20270206T153000Z
 SUMMARY:DKUMC Praise & Worship practice
@@ -1075,8 +1075,8 @@ LOCATION:First United Methodist Church West Lafayette - 1700 Mitch Daniels
 URL:https://fumcwl.churchcenter.com/calendar/event/211745405
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-211684757@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-211684757@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20270207T150000Z
 DTEND:20270207T160000Z
 SUMMARY:Adult Sunday School Class
@@ -1085,16 +1085,16 @@ LOCATION:First United Methodist Church West Lafayette - 1700 Mitch Daniels
 URL:https://fumcwl.churchcenter.com/calendar/event/211684757
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-211685050@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-211685050@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20270207T150000Z
 DTEND:20270207T160000Z
 SUMMARY:Children's Sunday School
 URL:https://fumcwl.churchcenter.com/calendar/event/211685050
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-237628668@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-237628668@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20270207T160000Z
 DTEND:20270207T170000Z
 SUMMARY:FUMC Worship Service
@@ -1103,8 +1103,8 @@ LOCATION:First United Methodist Church West Lafayette - 1700 Mitch Daniels
 URL:https://fumcwl.churchcenter.com/calendar/event/237628668
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-239217979@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-239217979@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20270207T180000Z
 DTEND:20270207T193000Z
 SUMMARY:DKUMC Sunday School
@@ -1113,8 +1113,8 @@ LOCATION:First United Methodist Church West Lafayette - 1700 Mitch Daniels
 URL:https://fumcwl.churchcenter.com/calendar/event/239217979
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-211686091@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-211686091@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20270207T193000Z
 DTEND:20270207T203000Z
 SUMMARY:DKUMC Meal
@@ -1123,8 +1123,8 @@ LOCATION:First United Methodist Church West Lafayette - 1700 Mitch Daniels
 URL:https://fumcwl.churchcenter.com/calendar/event/211686091
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-211686935@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-211686935@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20270207T200000Z
 DTEND:20270207T230000Z
 SUMMARY:DKUMC meeting-Council
@@ -1133,8 +1133,8 @@ LOCATION:First United Methodist Church West Lafayette - 1700 Mitch Daniels
 URL:https://fumcwl.churchcenter.com/calendar/event/211686935
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-226292360@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-226292360@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20270210T193000Z
 DTEND:20270210T203000Z
 SUMMARY:Bridge players
@@ -1143,8 +1143,8 @@ LOCATION:First United Methodist Church West Lafayette - 1700 Mitch Daniels
 URL:https://fumcwl.churchcenter.com/calendar/event/226292360
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-227310242@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-227310242@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20270210T231500Z
 DTEND:20270211T001000Z
 SUMMARY:Bell Choir Rehearsal
@@ -1153,16 +1153,16 @@ LOCATION:First United Methodist Church West Lafayette - 1700 Mitch Daniels
 URL:https://fumcwl.churchcenter.com/calendar/event/227310242
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-227299399@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-227299399@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20270211T001500Z
 DTEND:20270211T013000Z
 SUMMARY:Chancel Choir Rehearsal
 URL:https://fumcwl.churchcenter.com/calendar/event/227299399
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-211563635@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-211563635@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20270211T003000Z
 DTEND:20270211T023000Z
 SUMMARY:DKUMC Worship
@@ -1171,8 +1171,8 @@ LOCATION:First United Methodist Church West Lafayette - 1700 Mitch Daniels
 URL:https://fumcwl.churchcenter.com/calendar/event/211563635
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-211745406@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-211745406@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20270213T140000Z
 DTEND:20270213T153000Z
 SUMMARY:DKUMC Praise & Worship practice
@@ -1181,8 +1181,8 @@ LOCATION:First United Methodist Church West Lafayette - 1700 Mitch Daniels
 URL:https://fumcwl.churchcenter.com/calendar/event/211745406
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-211684758@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-211684758@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20270214T150000Z
 DTEND:20270214T160000Z
 SUMMARY:Adult Sunday School Class
@@ -1191,16 +1191,16 @@ LOCATION:First United Methodist Church West Lafayette - 1700 Mitch Daniels
 URL:https://fumcwl.churchcenter.com/calendar/event/211684758
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-211685051@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-211685051@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20270214T150000Z
 DTEND:20270214T160000Z
 SUMMARY:Children's Sunday School
 URL:https://fumcwl.churchcenter.com/calendar/event/211685051
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-237628669@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-237628669@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20270214T160000Z
 DTEND:20270214T170000Z
 SUMMARY:FUMC Worship Service
@@ -1209,8 +1209,8 @@ LOCATION:First United Methodist Church West Lafayette - 1700 Mitch Daniels
 URL:https://fumcwl.churchcenter.com/calendar/event/237628669
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-239217980@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-239217980@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20270214T180000Z
 DTEND:20270214T193000Z
 SUMMARY:DKUMC Sunday School
@@ -1219,8 +1219,8 @@ LOCATION:First United Methodist Church West Lafayette - 1700 Mitch Daniels
 URL:https://fumcwl.churchcenter.com/calendar/event/239217980
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-211686092@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-211686092@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20270214T193000Z
 DTEND:20270214T203000Z
 SUMMARY:DKUMC Meal
@@ -1229,8 +1229,8 @@ LOCATION:First United Methodist Church West Lafayette - 1700 Mitch Daniels
 URL:https://fumcwl.churchcenter.com/calendar/event/211686092
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-211687081@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-211687081@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20270214T200000Z
 DTEND:20270214T230000Z
 SUMMARY:DKUMC meeting-Discipleship Training
@@ -1239,8 +1239,8 @@ LOCATION:First United Methodist Church West Lafayette - 1700 Mitch Daniels
 URL:https://fumcwl.churchcenter.com/calendar/event/211687081
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-211556410@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-211556410@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20270216T000000Z
 DTEND:20270216T020000Z
 SUMMARY:Governance Board Meeting
@@ -1249,8 +1249,8 @@ LOCATION:First United Methodist Church West Lafayette - 1700 Mitch Daniels
 URL:https://fumcwl.churchcenter.com/calendar/event/211556410
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-226292361@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-226292361@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20270217T193000Z
 DTEND:20270217T203000Z
 SUMMARY:Bridge players
@@ -1259,8 +1259,8 @@ LOCATION:First United Methodist Church West Lafayette - 1700 Mitch Daniels
 URL:https://fumcwl.churchcenter.com/calendar/event/226292361
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-227310243@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-227310243@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20270217T231500Z
 DTEND:20270218T001000Z
 SUMMARY:Bell Choir Rehearsal
@@ -1269,16 +1269,16 @@ LOCATION:First United Methodist Church West Lafayette - 1700 Mitch Daniels
 URL:https://fumcwl.churchcenter.com/calendar/event/227310243
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-227299400@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-227299400@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20270218T001500Z
 DTEND:20270218T013000Z
 SUMMARY:Chancel Choir Rehearsal
 URL:https://fumcwl.churchcenter.com/calendar/event/227299400
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-211563636@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-211563636@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20270218T003000Z
 DTEND:20270218T023000Z
 SUMMARY:DKUMC Worship
@@ -1287,8 +1287,8 @@ LOCATION:First United Methodist Church West Lafayette - 1700 Mitch Daniels
 URL:https://fumcwl.churchcenter.com/calendar/event/211563636
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-211745407@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-211745407@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20270220T140000Z
 DTEND:20270220T153000Z
 SUMMARY:DKUMC Praise & Worship practice
@@ -1297,8 +1297,8 @@ LOCATION:First United Methodist Church West Lafayette - 1700 Mitch Daniels
 URL:https://fumcwl.churchcenter.com/calendar/event/211745407
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-211684759@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-211684759@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20270221T150000Z
 DTEND:20270221T160000Z
 SUMMARY:Adult Sunday School Class
@@ -1307,16 +1307,16 @@ LOCATION:First United Methodist Church West Lafayette - 1700 Mitch Daniels
 URL:https://fumcwl.churchcenter.com/calendar/event/211684759
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-211685052@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-211685052@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20270221T150000Z
 DTEND:20270221T160000Z
 SUMMARY:Children's Sunday School
 URL:https://fumcwl.churchcenter.com/calendar/event/211685052
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-237628670@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-237628670@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20270221T160000Z
 DTEND:20270221T170000Z
 SUMMARY:FUMC Worship Service
@@ -1325,8 +1325,8 @@ LOCATION:First United Methodist Church West Lafayette - 1700 Mitch Daniels
 URL:https://fumcwl.churchcenter.com/calendar/event/237628670
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-239217981@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-239217981@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20270221T180000Z
 DTEND:20270221T193000Z
 SUMMARY:DKUMC Sunday School
@@ -1335,8 +1335,8 @@ LOCATION:First United Methodist Church West Lafayette - 1700 Mitch Daniels
 URL:https://fumcwl.churchcenter.com/calendar/event/239217981
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-211686093@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-211686093@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20270221T193000Z
 DTEND:20270221T203000Z
 SUMMARY:DKUMC Meal
@@ -1345,16 +1345,16 @@ LOCATION:First United Methodist Church West Lafayette - 1700 Mitch Daniels
 URL:https://fumcwl.churchcenter.com/calendar/event/211686093
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-211686512@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-211686512@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20270221T200000Z
 DTEND:20270221T230000Z
 SUMMARY:DKUMC Meeting-Newcomer welcoming
 URL:https://fumcwl.churchcenter.com/calendar/event/211686512
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-227280115@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-227280115@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20270222T223000Z
 DTEND:20270223T000000Z
 SUMMARY:VNS Open House
@@ -1363,8 +1363,8 @@ LOCATION:First United Methodist Church West Lafayette - 1700 Mitch Daniels
 URL:https://fumcwl.churchcenter.com/calendar/event/227280115
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-226292362@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-226292362@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20270224T193000Z
 DTEND:20270224T203000Z
 SUMMARY:Bridge players
@@ -1373,8 +1373,8 @@ LOCATION:First United Methodist Church West Lafayette - 1700 Mitch Daniels
 URL:https://fumcwl.churchcenter.com/calendar/event/226292362
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-227310244@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-227310244@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20270224T231500Z
 DTEND:20270225T001000Z
 SUMMARY:Bell Choir Rehearsal
@@ -1383,16 +1383,16 @@ LOCATION:First United Methodist Church West Lafayette - 1700 Mitch Daniels
 URL:https://fumcwl.churchcenter.com/calendar/event/227310244
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-227299401@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-227299401@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20270225T001500Z
 DTEND:20270225T013000Z
 SUMMARY:Chancel Choir Rehearsal
 URL:https://fumcwl.churchcenter.com/calendar/event/227299401
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-211563637@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-211563637@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20270225T003000Z
 DTEND:20270225T023000Z
 SUMMARY:DKUMC Worship
@@ -1401,8 +1401,8 @@ LOCATION:First United Methodist Church West Lafayette - 1700 Mitch Daniels
 URL:https://fumcwl.churchcenter.com/calendar/event/211563637
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-211745408@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-211745408@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20270227T140000Z
 DTEND:20270227T153000Z
 SUMMARY:DKUMC Praise & Worship practice
@@ -1411,8 +1411,8 @@ LOCATION:First United Methodist Church West Lafayette - 1700 Mitch Daniels
 URL:https://fumcwl.churchcenter.com/calendar/event/211745408
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-211684760@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-211684760@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20270228T150000Z
 DTEND:20270228T160000Z
 SUMMARY:Adult Sunday School Class
@@ -1421,16 +1421,16 @@ LOCATION:First United Methodist Church West Lafayette - 1700 Mitch Daniels
 URL:https://fumcwl.churchcenter.com/calendar/event/211684760
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-211685053@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-211685053@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20270228T150000Z
 DTEND:20270228T160000Z
 SUMMARY:Children's Sunday School
 URL:https://fumcwl.churchcenter.com/calendar/event/211685053
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-237628671@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-237628671@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20270228T160000Z
 DTEND:20270228T170000Z
 SUMMARY:FUMC Worship Service
@@ -1439,8 +1439,8 @@ LOCATION:First United Methodist Church West Lafayette - 1700 Mitch Daniels
 URL:https://fumcwl.churchcenter.com/calendar/event/237628671
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-239217982@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-239217982@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20270228T180000Z
 DTEND:20270228T193000Z
 SUMMARY:DKUMC Sunday School
@@ -1449,8 +1449,8 @@ LOCATION:First United Methodist Church West Lafayette - 1700 Mitch Daniels
 URL:https://fumcwl.churchcenter.com/calendar/event/239217982
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-211686094@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-211686094@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20270228T193000Z
 DTEND:20270228T203000Z
 SUMMARY:DKUMC Meal
@@ -1459,8 +1459,8 @@ LOCATION:First United Methodist Church West Lafayette - 1700 Mitch Daniels
 URL:https://fumcwl.churchcenter.com/calendar/event/211686094
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-211686744@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-211686744@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20270228T200000Z
 DTEND:20270228T230000Z
 SUMMARY:DKUMC meeting-Discipleship Training
@@ -1469,8 +1469,8 @@ LOCATION:First United Methodist Church West Lafayette - 1700 Mitch Daniels
 URL:https://fumcwl.churchcenter.com/calendar/event/211686744
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-226292363@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-226292363@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20270303T193000Z
 DTEND:20270303T203000Z
 SUMMARY:Bridge players
@@ -1479,8 +1479,8 @@ LOCATION:First United Methodist Church West Lafayette - 1700 Mitch Daniels
 URL:https://fumcwl.churchcenter.com/calendar/event/226292363
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-227310245@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-227310245@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20270303T231500Z
 DTEND:20270304T001000Z
 SUMMARY:Bell Choir Rehearsal
@@ -1489,16 +1489,16 @@ LOCATION:First United Methodist Church West Lafayette - 1700 Mitch Daniels
 URL:https://fumcwl.churchcenter.com/calendar/event/227310245
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-227299402@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-227299402@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20270304T001500Z
 DTEND:20270304T013000Z
 SUMMARY:Chancel Choir Rehearsal
 URL:https://fumcwl.churchcenter.com/calendar/event/227299402
 END:VEVENT
 BEGIN:VEVENT
-UID:pco-211563638@fumcwl.churchcenter.com
-DTSTAMP:20261202T183326Z
+UID:pco-211563638@planningcenteronline.com
+DTSTAMP:20261202T185017Z
 DTSTART:20270304T003000Z
 DTEND:20270304T023000Z
 SUMMARY:DKUMC Worship

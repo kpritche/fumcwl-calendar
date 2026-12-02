@@ -54,6 +54,7 @@ The preview takes `?w=390` to see the phone layout and `?now=2026-12-07T18:00:00
 |---|---|
 | `feed/model.mjs` | The rules: which events are public, weekly, featured, hidden by default |
 | `feed/pco.mjs` | The Planning Center client. It can only read |
+| `shared/dates.mjs` | Church-local dates, used by both sides |
 | `widget/src/logic.mjs` | What the page shows for a given feed, filter choices and date |
 | `widget/src/render.mjs`, `styles.css` | Drawing it |
 | `test/` | The rules as tests, against a made-up church |

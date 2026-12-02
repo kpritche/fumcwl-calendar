@@ -20,7 +20,7 @@ test('it only ever sends GET, with the token, to PCO', async () => {
     : { data: [{ id: 'a' }], links: { next: `${API}/event_instances?offset=100` } }));
   const pages = await client.eventInstances(new Date('2026-12-01T00:00:00Z'), new Date('2026-12-31T00:00:00Z'));
   assert.equal(pages.length, 2);
-  assert.ok(calls.every((c) => c.init.method === 'GET' && c.url.startsWith(API)));
+  assert.ok(calls.every((c) => c.init.method === 'GET' && c.init.redirect === 'error' && c.url.startsWith(API)));
   assert.equal(calls[0].init.headers.Authorization, `Basic ${Buffer.from('id:shh').toString('base64')}`);
   const first = new URL(calls[0].url).searchParams;
   assert.equal(first.get('include'), 'event,tags');
