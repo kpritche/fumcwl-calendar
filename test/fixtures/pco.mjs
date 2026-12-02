@@ -9,8 +9,8 @@ const calendar = (id, attributes) => ({ type: 'Calendar', id, attributes: { colo
 
 export const calendars = [
   calendar('1', { name: 'Main Church', default: true, description: 'Church-wide events.' }),
-  calendar('2', { name: 'Partner Congregation', color: 'pink', description: 'They have their own site.\nHidden by default on fumcwl.org' }),
-  calendar('3', { name: 'Groups', color: 'teal' }),
+  calendar('2', { name: 'Partner Congregation', color: 'pink', description: 'They have their own site.' }),
+  calendar('3', { name: 'Groups', color: 'teal', description: 'Small groups.\nShown by default on fumcwl.org' }),
   calendar('4', { name: 'Empty Calendar', color: 'not-a-color' }),
 ];
 
@@ -27,7 +27,7 @@ export const tagGroups = [
 export const event = (id, calendarId, attributes = {}) => ({
   type: 'Event', id,
   attributes: { name: `Event ${id}`, featured: false, link_only: false, visible_in_church_center: true,
-    description: '<div>Call Pat at 765-555-0100</div>', summary: 'Call Pat at 765-555-0100', ...attributes },
+    description: null, summary: null, ...attributes },
   relationships: { calendar: { data: { type: 'Calendar', id: calendarId } }, owner: { data: { type: 'Person', id: '999' } } },
 });
 
@@ -43,6 +43,10 @@ export const instance = (id, eventId, startsAt, endsAt, attributes = {}, tagIds 
     church_center_url: `https://example.churchcenter.com/calendar/event/${id}`, ...attributes },
   relationships: { event: { data: { type: 'Event', id: eventId } }, tags: { data: tagIds.map((t) => ({ type: 'Tag', id: t })) } },
 });
+
+/** Rich text the way PCO stores it, with things that must not survive as markup. */
+export const WORSHIP_NOTE = '<div>\n  <div>Blended worship with traditional elements.<br><a href="https://example.org/live">Click here</a> to watch live!&nbsp; All are welcome.</div>\n'
+  + '<ul><li>Childcare &amp; coffee</li></ul><script>alert(1)</script><img src=x onerror=alert(2)><a href="javascript:alert(3)">bad link</a></div>\n';
 
 /** Wednesday 2026-12-02, 1:00 PM Eastern. */
 export const NOW = new Date('2026-12-02T18:00:00Z');
@@ -72,8 +76,8 @@ export const instancePages = [{
   included: [
     event('partner', '2'), event('yesterday', '1'), event('bridge', '3'),
     event('staff', '1', { visible_in_church_center: false }), event('linkonly', '1', { link_only: true }),
-    event('concert', '1'), event('santa', '1', { featured: true }),
-    event('worship', '1', { featured: true }), event('class', '1'),
+    event('concert', '1', { description: '<div>Concert notes</div>' }), event('santa', '1', { featured: true, summary: 'Pancakes at 9.\nPhotos after.' }),
+    event('worship', '1', { featured: true, description: WORSHIP_NOTE }), event('class', '1'),
   ],
 }, {
   data: [
@@ -83,7 +87,7 @@ export const instancePages = [{
     instance('eve', 'eve', '2026-12-25T00:00:00Z', '2026-12-25T01:00:00Z', { name: 'Christmas Eve <img src=x onerror=alert(1)>', location: '' }, ['t1']),
     instance('retreat', 'retreat', '2027-01-09T00:00:00Z', '2027-01-11T00:00:00Z', { name: 'Retreat', all_day_event: true }),
   ],
-  included: [event('worship', '1', { featured: true }), event('class', '1'), event('eve', '1'), event('retreat', '3')],
+  included: [event('worship', '1', { featured: true, description: WORSHIP_NOTE }), event('class', '1'), event('eve', '1'), event('retreat', '3')],
 }];
 
 export const input = () => ({ calendars, tagGroups, tags, instancePages, now: NOW, tz: TZ, publicBase: 'https://example.github.io/cal/' });

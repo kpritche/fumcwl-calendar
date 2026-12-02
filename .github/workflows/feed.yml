@@ -33,37 +33,21 @@ jobs:
       - name: Check the rules
         run: node --test test/*.test.mjs
 
+      # Fails, and publishes nothing, if the token is missing or Planning Center
+      # cannot be read. The last good calendar stays up.
       - name: Read Planning Center
-        id: build
         env:
           PCO_APP_ID: ${{ secrets.PCO_APP_ID }}
           PCO_SECRET: ${{ secrets.PCO_SECRET }}
           PUBLIC_BASE: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
-        run: |
-          if [ -n "$PCO_APP_ID" ] && [ -n "$PCO_SECRET" ]; then
-            node feed/build-feed.mjs site
-            echo "publish=true" >> "$GITHUB_OUTPUT"
-          elif [ -d seed ]; then
-            # First-time setup only: the token is not in the repo's secrets yet, so
-            # publish the sample feed, and only when someone asks for it by hand.
-            echo "::warning::PCO_APP_ID and PCO_SECRET are not set. Planning Center was not read."
-            if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
-              mkdir -p site && cp seed/feed.json seed/calendar.ics site/
-              echo "publish=true" >> "$GITHUB_OUTPUT"
-            fi
-          else
-            echo "::error::PCO_APP_ID and PCO_SECRET are missing from this repository's secrets."
-            exit 1
-          fi
+        run: node feed/build-feed.mjs site
 
       - name: Upload
-        if: steps.build.outputs.publish == 'true'
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: site
 
       - name: Publish
-        if: steps.build.outputs.publish == 'true'
         id: deploy
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
 

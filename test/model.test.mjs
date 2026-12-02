@@ -1,6 +1,7 @@
 // @ts-check
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { describe, linkUrl, plainText } from '../feed/describe.mjs';
 import { buildFeed, isWeekly } from '../feed/model.mjs';
 import { event, input, instance, NOW, TZ, calendars, tagGroups, tags } from './fixtures/pco.mjs';
 
@@ -12,9 +13,9 @@ test('only public, current events reach the feed', () => {
   assert.ok(byId.bridge && byId.santa && byId.eve);
 });
 
-test('nothing private rides along', () => {
+test('nothing from an unpublished event, and nothing about people, rides along', () => {
   const text = JSON.stringify(feed) + ics;
-  for (const secret of ['765-555-0100', 'Call Pat', 'Staff Meeting', 'Private Party', 'Concert', '"owner"', 'description', 'summary', '999']) {
+  for (const secret of ['Staff Meeting', 'Private Party', 'Concert', '"owner"', '999', 'churchcenter']) {
     assert.equal(text.includes(secret), false, secret);
   }
 });
@@ -65,23 +66,24 @@ test('a new tag group in PCO becomes a new section with no code change', () => {
   assert.deepEqual(out.tagGroups.map((g) => g.name), ['Age Group']);
 });
 
-test('a calendar starts hidden only when its PCO description says so', () => {
-  assert.deepEqual(feed.calendars.map((c) => c.hidden), [false, true, false]);
-  const flipped = input();
-  flipped.calendars = calendars.map((c) => (c.id === '3' ? { ...c, attributes: { ...c.attributes, description: 'hidden  BY default' } } : c));
-  assert.deepEqual(buildFeed(flipped).feed.calendars.map((c) => c.hidden), [false, true, true]);
+test('a calendar starts switched on only when it is PCO\'s default or its description says so', () => {
+  assert.deepEqual(feed.calendars.map((c) => [c.name, c.hidden]), [['Main Church', false], ['Partner Congregation', true], ['Groups', false]]);
+  const marked = input();
+  marked.calendars = calendars.map((c) => (c.id === '2' ? { ...c, attributes: { ...c.attributes, description: 'shown  BY default' } } : c));
+  assert.deepEqual(buildFeed(marked).feed.calendars.map((c) => c.hidden), [false, false, false]);
+  const unmarked = input();
+  unmarked.calendars = calendars.map((c) => ({ ...c, attributes: { ...c.attributes, description: null } }));
+  assert.deepEqual(buildFeed(unmarked).feed.calendars.map((c) => c.hidden), [false, true, true], 'a calendar nobody marked stays off');
 });
 
 test('the default calendar is PCO\'s', () => {
   assert.deepEqual(feed.calendars.filter((c) => c.default).map((c) => c.id), ['1']);
 });
 
-test('titles are tidied, places are the building name, links are Church Center\'s', () => {
+test('titles are tidied, places are the building name', () => {
   assert.equal(byId.c0.title, 'Sunday Class');
   assert.equal(byId.bridge.where, 'Main Church Building');
   assert.equal(byId.c0.where, '');
-  assert.equal(byId.bridge.url, 'https://example.churchcenter.com/calendar/event/bridge');
-  assert.equal(feed.home, 'https://example.churchcenter.com/calendar');
   assert.equal(feed.subscribe, 'webcal://example.github.io/cal/calendar.ics');
 });
 
@@ -91,25 +93,50 @@ test('a repeated row across pages is listed once, and the list is in time order'
   assert.deepEqual(keys, [...keys].sort());
 });
 
-test('a link that is not https is dropped', () => {
-  const bad = input();
-  bad.instancePages = [{ data: [instance('x', 'e', '2026-12-05T15:00:00Z', '2026-12-05T16:00:00Z', { church_center_url: 'javascript:alert(1)' })], included: [event('e', '1')] }];
-  assert.equal(buildFeed(bad).feed.events[0].url, '');
+test('a description is published as paragraphs of text and links, never as markup', () => {
+  assert.deepEqual(feed.details.worship, [
+    ['Blended worship with traditional elements.'],
+    [['Click here', 'https://example.org/live'], ' to watch live! All are welcome.'],
+    ['• Childcare & coffee'],
+    ['bad link'],
+  ]);
+  const text = JSON.stringify(feed.details);
+  for (const markup of ['<', 'alert', 'onerror', 'javascript:']) assert.equal(text.includes(markup), false, markup);
 });
 
-test('a link cannot smuggle a new line into the subscription file', () => {
-  const bad = input();
-  bad.instancePages = [{ data: [instance('x', 'e', '2026-12-05T15:00:00Z', '2026-12-05T16:00:00Z', { church_center_url: 'https://example.com/a\r\nATTENDEE:mailto:x@example.com' })], included: [event('e', '1')] }];
-  const out = buildFeed(bad);
-  assert.equal(out.feed.events[0].url, '');
-  assert.equal(out.ics.includes('ATTENDEE'), false);
+test('an event with no description uses its summary; one with neither has no entry', () => {
+  assert.deepEqual(feed.details.santa, [['Pancakes at 9.'], ['Photos after.']]);
+  assert.equal('class' in feed.details, false);
+  assert.equal('concert' in feed.details, false, 'a canceled event\'s text is not published');
+});
+
+test('describe() handles what editors paste', () => {
+  assert.deepEqual(describe(null), []);
+  assert.deepEqual(describe('  \n '), []);
+  assert.deepEqual(describe('Plain &lt;b&gt; text &#169; &#x263A; &bogus;'), [['Plain <b> text © ☺ &bogus;']]);
+  assert.deepEqual(describe('<p>One</p><p></p><p>Two <strong>bold</strong> <em>it</em></p>'), [['One'], ['Two bold it']]);
+  assert.deepEqual(describe('<a href=\'mailto:office@example.org\'>Email us</a> or <a href=tel:+17655550100>call</a>'), [[['Email us', 'mailto:office@example.org'], ' or ', ['call', 'tel:+17655550100']]]);
+  assert.deepEqual(describe('<a href="https://example.org/a b">spaced</a><a>no address</a>'), [['spacedno address']]);
+  assert.deepEqual(describe('<style>p{color:red}</style><!-- note -->Shown'), [['Shown']]);
+  assert.equal(describe(`<p>${'x'.repeat(5000)}</p><p>later</p>`).map((p) => p.join('')).join('').length, 3001, 'long text is cut with an ellipsis');
+  assert.deepEqual([linkUrl('https://a.example/x'), linkUrl('javascript:alert(1)'), linkUrl('https://a.example/\r\nX'), linkUrl(7)], ['https://a.example/x', '', '', '']);
+  assert.equal(plainText([[['Click here', 'https://example.org/live'], ' now'], ['Two']]), 'Click here (https://example.org/live) now\n\nTwo');
 });
 
 test('subscription UIDs do not depend on what else is in the feed', () => {
-  const noLinks = input();
-  noLinks.instancePages = [{ data: [instance('x', 'e', '2026-12-05T15:00:00Z', '2026-12-05T16:00:00Z', { church_center_url: null })], included: [event('e', '1')] }];
-  assert.ok(buildFeed(noLinks).ics.includes('UID:pco-x@planningcenteronline.com'));
+  const lone = input();
+  lone.instancePages = [{ data: [instance('x', 'e', '2026-12-05T15:00:00Z', '2026-12-05T16:00:00Z')], included: [event('e', '1')] }];
+  assert.ok(buildFeed(lone).ics.includes('UID:pco-x@planningcenteronline.com'));
   assert.ok(ics.includes('UID:pco-w0@planningcenteronline.com'));
+});
+
+test('text from PCO cannot start a new line in the subscription file', () => {
+  const bad = input();
+  bad.instancePages = [{ data: [instance('x', 'e', '2026-12-05T15:00:00Z', '2026-12-05T16:00:00Z', { name: 'Party\r\nATTENDEE:mailto:x@example.com', location: 'Hall\nATTENDEE:mailto:y@example.com' })],
+    included: [event('e', '1', { description: '<p>One</p><p>Two\r\nATTENDEE:mailto:z@example.com</p>' })] }];
+  const lines = buildFeed(bad).ics.replace(/\r\n /g, '').split('\r\n');
+  assert.equal(lines.some((line) => line.startsWith('ATTENDEE')), false);
+  assert.ok(lines.includes('DESCRIPTION:One\\n\\nTwo ATTENDEE:mailto:z@example.com'));
 });
 
 test('the subscription file is valid iCalendar and leaves out calendars that start hidden', () => {
@@ -124,6 +151,8 @@ test('the subscription file is valid iCalendar and leaves out calendars that sta
   assert.ok(unfolded.includes('DTSTART:20261206T160000Z'));
   assert.ok(unfolded.includes('DTSTART;VALUE=DATE:20270109\r\nDTEND;VALUE=DATE:20270111'));
   assert.ok(unfolded.includes('LOCATION:Main Church Building - 1 Example St\\, Townsville\\, IN 47900'));
+  assert.ok(unfolded.includes('DESCRIPTION:Blended worship with traditional elements.\\n\\nClick here (https://example.org/live) to watch live! All are welcome.'));
+  assert.equal(/^URL:/m.test(unfolded), false, 'no link back to Church Center');
   assert.equal(unfolded.match(/^UID:/gm)?.length, new Set(unfolded.match(/^UID:.*$/gm)).size, 'UIDs are unique');
 });
 

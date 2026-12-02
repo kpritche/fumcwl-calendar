@@ -110,7 +110,7 @@ export function deriveView(feed, state, today) {
   const row = (e) => ({
     id: e.id,
     title: e.title,
-    url: e.url,
+    details: (feed.details && feed.details[e.event]) || null,
     start: e.allDay ? 'All day' : clock(e.start),
     end: e.allDay ? (e.endDate ? `to ${dayLabel(e.endDate).split(', ')[1]}` : '')
       : e.end ? `to ${e.endDate ? `${DAYS[weekday(e.endDate)].slice(0, 3)} ` : ''}${clock(e.end)}` : '',
@@ -125,7 +125,7 @@ export function deriveView(feed, state, today) {
   const sundayDate = addDays(today, (7 - weekday(today)) % 7);
   const sundayItems = upcoming
     .filter((e) => e.date === sundayDate && calendar[e.cal].default && !e.allDay)
-    .map((e) => ({ time: clock(e.start).replace(/ (AM|PM)$/, ''), title: e.title, url: e.url }));
+    .map((e) => ({ time: clock(e.start).replace(/ (AM|PM)$/, ''), title: e.title }));
 
   // Coming up: one-time events PCO marks Featured, on calendars that start shown.
   const seen = new Set();
@@ -138,7 +138,6 @@ export function deriveView(feed, state, today) {
       day: String(dayNum(e.date)),
       title: e.title,
       when: `${DAYS[weekday(e.date)]}${e.allDay ? '' : ` · ${clock(e.start)}`}`,
-      url: e.url,
     }));
 
   // Filter chips.
@@ -235,7 +234,6 @@ export function deriveView(feed, state, today) {
       pickedIsToday: picked === today,
       pickedEvents: picked ? (byDate.get(picked) || []).map(row) : [],
     },
-    home: feed.home,
     subscribe: feed.subscribe,
   };
 }

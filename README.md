@@ -7,7 +7,7 @@ It has two parts:
 - **The feed.** Twice an hour a GitHub Action reads Planning Center and publishes two small files to GitHub Pages: `feed.json` (what the page shows) and `calendar.ics` (what the Subscribe button points at).
 - **The page.** One block of HTML pasted into a Squarespace Code Block. It fetches `feed.json` and draws the calendar. It loads nothing else and has no settings.
 
-Nothing runs on church hardware. If GitHub stops updating the feed, the page keeps showing the last copy and, after three days, says it may be out of date and links to Church Center.
+Nothing runs on church hardware. If GitHub stops updating the feed, the page keeps showing the last copy and, after three days, says it may be out of date.
 
 ## What you control in Planning Center
 
@@ -18,10 +18,11 @@ Nothing runs on church hardware. If GitHub stops updating the feed, the page kee
 | Put an event in "Coming up" | Mark a one-time event **Featured** |
 | Add a filter section | Create a tag group; its tags become the chips once events use them |
 | Rename a filter chip | Rename the calendar or tag |
-| Make a calendar start switched off | Put `Hidden by default on fumcwl.org` in the calendar's description |
+| Make a calendar start switched on | Put `Shown by default on fumcwl.org` in the calendar's description. The default calendar is always on; every other calendar is in the filters, switched off |
+| Give an event a card that opens | Write a description for it. Links, paragraphs and list items carry over; other formatting does not |
 | Change "This Sunday" | Edit Sunday's events on the default calendar |
 
-Only calendars and tags that have upcoming public events appear as filters. An event's description is never published, so notes and phone numbers in it stay in Planning Center.
+Only calendars and tags that have upcoming public events appear as filters. An event's description is published on the page and in the subscription file, so keep private notes and personal phone numbers out of it.
 
 ## Setting it up
 

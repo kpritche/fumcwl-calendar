@@ -118,7 +118,10 @@ test('an event under way is listed today, with its end day', () => {
 test('rows carry what the page prints', () => {
   const v = deriveView(feed, initialState(), TODAY);
   const card = v.list.days[0].events[0];
-  assert.deepEqual([card.title, card.start, card.end, card.calendar, card.where, card.repeats], ['Card Group', '2:30 PM', 'to 3:30 PM', 'Groups', 'Main Church Building', '']);
+  assert.deepEqual([card.title, card.start, card.end, card.calendar, card.where, card.repeats, card.details], ['Card Group', '2:30 PM', 'to 3:30 PM', 'Groups', 'Main Church Building', '', null]);
+  const worship = v.list.days.flatMap((d) => d.events).find((e) => e.title === 'Sunday Worship');
+  assert.deepEqual(worship?.details?.[1], [['Click here', 'https://example.org/live'], ' to watch live! All are welcome.']);
+  assert.equal(JSON.stringify(v).includes('churchcenter'), false, 'nothing on the page points at Church Center');
   const named = { ...feed, calendars: feed.calendars.map((c) => (c.id === '3' ? { ...c, name: 'Main Church' } : c)) };
   assert.equal(deriveView(named, initialState(), TODAY).list.days[0].events[0].where, '', 'a place that repeats the calendar name is dropped');
   const retreat = deriveView(feed, after({ type: 'more' }, { type: 'more' }, { type: 'more' }), TODAY).list.days.at(-1)?.events[0];

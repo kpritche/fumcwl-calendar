@@ -7,15 +7,18 @@
  *
  *   - An event is public when PCO says it is visible in Church Center, it is
  *     not link-only, and the occurrence is not canceled.
- *   - A calendar starts hidden when its PCO description says "hidden by default".
+ *   - A calendar starts switched on when it is PCO's default calendar or its
+ *     PCO description says "shown by default". Every other calendar is still
+ *     in the filters, switched off.
  *   - A highlighted event is one PCO marks Featured.
  *   - "Weekly" comes from PCO's recurrence field.
  *
- * The feed never carries an event's description, summary or owner: those can
- * hold names and phone numbers, and the page does not show them.
+ * An event's description is published, as text and links only (see
+ * describe.mjs). Its owner and anything about people never are.
  */
 
 import { addDays, localParts } from '../shared/dates.mjs';
+import { describe, plainText } from './describe.mjs';
 
 export const FEED_VERSION = 1;
 
@@ -25,8 +28,11 @@ export const FEED_VERSION = 1;
  */
 const UID_DOMAIN = 'planningcenteronline.com';
 
-/** Marker a calendar's PCO description carries to start switched off. */
-const HIDDEN_MARKER = /hidden\s+by\s+default/i;
+/**
+ * Marker a calendar's PCO description carries to start switched on. Opt-in, so
+ * a calendar someone adds to PCO later does not appear on the website by itself.
+ */
+const SHOWN_MARKER = /shown\s+by\s+default/i;
 
 /**
  * PCO names calendar colors instead of giving hex. These are only ever small
@@ -46,16 +52,6 @@ const HEX = /^#[0-9a-f]{6}$/i;
 
 /** @param {string|null|undefined} text */
 const clean = (text) => (text || '').replace(/\s+/g, ' ').trim();
-
-/** An https link with nothing in it that could start a new line in a file. @param {unknown} value */
-function httpsUrl(value) {
-  if (typeof value !== 'string' || /[\x00-\x20\x7f]/.test(value)) return '';
-  try {
-    return new URL(value).protocol === 'https:' ? value : '';
-  } catch {
-    return '';
-  }
-}
 
 /**
  * The days and times one occurrence covers, in the church's time zone.
@@ -101,9 +97,10 @@ export function isWeekly(recurrence, starts) {
  * @typedef {{ id: string, name: string, tags: FeedTag[] }} FeedTagGroup
  * @typedef {{ id: string, event: string, title: string, date: string, endDate?: string,
  *   start: string, end: string, allDay?: boolean, cal: string, tags: string[],
- *   weekly: boolean, repeats: string, featured: boolean, where: string, url: string }} FeedEvent
- * @typedef {{ v: number, generated: string, tz: string, home: string, subscribe: string,
- *   calendars: FeedCalendar[], tagGroups: FeedTagGroup[], events: FeedEvent[] }} Feed
+ *   weekly: boolean, repeats: string, featured: boolean, where: string }} FeedEvent
+ * @typedef {{ v: number, generated: string, tz: string, subscribe: string, calendars: FeedCalendar[],
+ *   tagGroups: FeedTagGroup[], events: FeedEvent[],
+ *   details: Record<string, import('./describe.mjs').Paragraph[]> }} Feed  `details` is keyed by `FeedEvent.event`
  */
 
 /**
@@ -185,7 +182,6 @@ export function buildFeed({ calendars, tagGroups, tags, instancePages, now, tz, 
       repeats: /^does not repeat$/i.test(repeats) ? '' : repeats,
       featured: Boolean(pa.featured),
       where: clean(location.split(' - ')[0]),
-      url: httpsUrl(a.church_center_url),
       startMs: start.getTime(),
       endMs: (end || start).getTime(),
       location,
@@ -216,7 +212,7 @@ export function buildFeed({ calendars, tagGroups, tags, instancePages, now, tz, 
         name: clean(a.name) || `Calendar ${c.id}`,
         color: CALENDAR_COLORS[/** @type {keyof typeof CALENDAR_COLORS} */ (a.color)] || FALLBACK_COLOR,
         default: Boolean(a.default),
-        hidden: HIDDEN_MARKER.test(a.description || ''),
+        hidden: !(a.default || SHOWN_MARKER.test(a.description || '')),
       };
     });
   const knownCalendars = new Set(feedCalendars.map((c) => c.id));
@@ -245,8 +241,16 @@ export function buildFeed({ calendars, tagGroups, tags, instancePages, now, tz, 
     .filter((r) => knownCalendars.has(r.cal))
     .map(({ startMs, endMs, location, ...event }) => ({ ...event, tags: event.tags.filter((t) => groupedTags.has(t)) }));
 
-  const firstUrl = rows.find((r) => r.url)?.url || '';
-  const home = firstUrl ? `${new URL(firstUrl).origin}/calendar` : '';
+  // One description per event, however many times it repeats.
+  /** @type {Feed['details']} */
+  const details = {};
+  for (const event of events) {
+    if (event.event in details) continue;
+    const pa = parents.get(event.event)?.attributes || {};
+    const paragraphs = describe(pa.description);
+    details[event.event] = paragraphs.length ? paragraphs : describe(String(pa.summary || '').replace(/</g, '&lt;').replace(/\n/g, '<br>'));
+    if (!details[event.event].length) delete details[event.event];
+  }
   const base = publicBase.replace(/\/+$/, '');
 
   /** @type {Feed} */
@@ -254,16 +258,16 @@ export function buildFeed({ calendars, tagGroups, tags, instancePages, now, tz, 
     v: FEED_VERSION,
     generated: now.toISOString().replace(/\.\d{3}Z$/, 'Z'),
     tz,
-    home,
     subscribe: base ? `${base.replace(/^https?:/, 'webcal:')}/calendar.ics` : '',
     calendars: feedCalendars,
     tagGroups: feedTagGroups,
     events,
+    details,
   };
 
   const shown = new Set(feedCalendars.filter((c) => !c.hidden).map((c) => c.id));
   const calendarName = (feedCalendars.find((c) => c.default) || feedCalendars[0])?.name || 'Calendar';
-  const ics = buildIcs(rows.filter((r) => shown.has(r.cal)), { name: calendarName, now });
+  const ics = buildIcs(rows.filter((r) => shown.has(r.cal)), { name: calendarName, now, details });
   return { feed, ics };
 }
 
@@ -292,9 +296,9 @@ const icsUtc = (ms) => new Date(ms).toISOString().replace(/[-:]/g, '').replace(/
 /**
  * The subscription file: every public event on a calendar that starts shown.
  * @param {Array<FeedEvent & { startMs: number, endMs: number, location: string }>} rows
- * @param {{ name: string, now: Date }} meta
+ * @param {{ name: string, now: Date, details: Feed['details'] }} meta
  */
-function buildIcs(rows, { name, now }) {
+function buildIcs(rows, { name, now, details }) {
   const lines = [
     'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//fumcwl-calendar//feed//EN', 'CALSCALE:GREGORIAN',
     'METHOD:PUBLISH', `X-WR-CALNAME:${icsText(name)}`, 'REFRESH-INTERVAL;VALUE=DURATION:PT1H', 'X-PUBLISHED-TTL:PT1H',
@@ -309,7 +313,7 @@ function buildIcs(rows, { name, now }) {
     }
     lines.push(`SUMMARY:${icsText(r.title)}`);
     if (r.location) lines.push(`LOCATION:${icsText(r.location)}`);
-    if (r.url) lines.push(`URL:${r.url}`);
+    if (details[r.event]) lines.push(`DESCRIPTION:${icsText(plainText(details[r.event]))}`);
     lines.push('END:VEVENT');
   }
   lines.push('END:VCALENDAR');

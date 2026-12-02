@@ -43,7 +43,7 @@ function icon(d, size = 18) {
   return svg;
 }
 const ICON = {
-  plus: 'M12 5v14M5 12h14',
+  down: 'M6 9l6 6 6-6',
   search: 'M11 4a7 7 0 1 0 0 14a7 7 0 0 0 0-14zM20 20l-4-4',
   filter: 'M4 6h16M7 12h10M10 18h4',
   prev: 'M15 18l-6-6 6-6',
@@ -98,9 +98,8 @@ export function mount(host, { feedUrl, css, now = () => new Date() }) {
     oninput: () => dispatch({ type: 'query', value: search.value }) }));
   const sections = h('div', { class: 'sections' });
   const weekly = h('button', { type: 'button', class: 'switch', role: 'switch', 'aria-checked': 'false', 'data-key': 'weekly',
-    'aria-label': 'Hide weekly events', 'aria-describedby': 'fcal-weekly-note',
     onclick: () => dispatch({ type: 'weekly' }) }, [
-    h('span', { class: 'words' }, [h('span', { class: 'main', text: 'Hide recurring events' }), h('span', { class: 'sub', id: 'fcal-weekly-note'})]),
+    h('span', { class: 'main', text: 'Hide weekly events' }),
     h('span', { class: 'track', 'aria-hidden': 'true' }),
   ]);
   const reset = h('button', { type: 'button', class: 'reset', text: 'Reset filters', hidden: true, 'data-key': 'reset',
@@ -129,22 +128,46 @@ export function mount(host, { feedUrl, css, now = () => new Date() }) {
     draw();
   }
 
-  /** @param {{ id: string, title: string, url: string, start: string, end: string, calendar: string, color: string, where: string, repeats: string, featured: boolean }} e */
+  /** Rows the visitor has opened, by occurrence id. */
+  const opened = new Set();
+
+  /**
+   * One event. A row with a description opens to show it; the arrow on the
+   * right is there only when there is something to open.
+   * @param {ReturnType<typeof deriveView>['list']['days'][number]['events'][number]} e
+   */
   function eventRow(e) {
-    const url = safeUrl(e.url, ['https:']);
-    const link = { href: url, target: '_blank', rel: 'noopener' };
-    return h('li', { class: e.featured ? 'row featured' : 'row' }, [
+    const details = e.details;
+    const open = Boolean(details) && opened.has(e.id);
+    const row = h('li', { class: ['row', e.featured && 'featured', details && 'can', open && 'open'].filter(Boolean).join(' ') }, [
       h('span', { class: 'when' }, [h('span', { class: 'start', text: e.start }), e.end && h('span', { class: 'end', text: e.end })]),
       h('span', { class: 'body' }, [
-        url ? h('a', { class: 'name hf', text: e.title, ...link }) : h('span', { class: 'name hf', text: e.title }),
+        details
+          ? h('button', { type: 'button', class: 'name hf', text: e.title, 'aria-expanded': String(open), 'aria-controls': `fcal-d-${e.id}`, 'data-key': `row-${e.id}` })
+          : h('span', { class: 'name hf', text: e.title }),
         h('span', { class: 'meta' }, [
           h('span', { class: 'cal' }, [h('span', { class: 'dot', dot: e.color, 'aria-hidden': 'true' }), e.calendar]),
           e.where && h('span', { text: e.where }),
           e.repeats && h('span', { text: e.repeats }),
         ]),
+        details && open && h('div', { class: 'desc', id: `fcal-d-${e.id}` }, details.map((paragraph) => h('p', {}, paragraph.map((run) => {
+          if (typeof run === 'string') return run;
+          const address = safeUrl(run[1], ['https:', 'http:', 'mailto:', 'tel:']);
+          return address ? h('a', { href: address, target: '_blank', rel: 'noopener noreferrer', text: run[0] }) : run[0];
+        })))),
       ]),
-      url && h('a', { class: 'round add', 'aria-label': `Add ${e.title} to my calendar`, ...link }, [icon(ICON.plus)]),
+      details && h('span', { class: 'round ind', 'aria-hidden': 'true' }, [icon(ICON.down)]),
     ]);
+    if (details) {
+      // The whole row opens it; the title button is what a keyboard or screen reader uses.
+      row.addEventListener('click', (event) => {
+        if (/** @type {Element} */ (event.target).closest('.desc')) return; // reading or following a link
+        if (opened.has(e.id)) opened.delete(e.id);
+        else opened.add(e.id);
+        draw();
+      });
+    }
+    return row;
   }
 
   /** @param {{ id: string, label: string, color: string, on: boolean }} o @param {'calendar'|'tag'} kind @param {string} where */
@@ -164,11 +187,10 @@ export function mount(host, { feedUrl, css, now = () => new Date() }) {
     const focused = /** @type {HTMLElement|null} */ (root.activeElement)?.dataset?.key;
     const v = deriveView(feed, state, todayIn(now(), feed.tz));
     const stale = isStale(feed, now());
-    const home = safeUrl(v.home, ['https:']);
     const subscribe = safeUrl(v.subscribe, ['webcal:', 'https:']);
 
     notice.hidden = !stale;
-    fill(notice, ['This calendar may be out of date. ', home && h('a', { href: home, target: '_blank', rel: 'noopener', text: 'See the calendar on Church Center' })]);
+    notice.textContent = 'This calendar may be out of date.';
 
     subscribeTop.hidden = !subscribe;
     if (subscribe) subscribeTop.setAttribute('href', subscribe);
@@ -184,13 +206,10 @@ export function mount(host, { feedUrl, css, now = () => new Date() }) {
     coming.hidden = v.comingUp.length === 0;
     coming.replaceChildren(
       h('h2', { class: 'hf', text: 'Coming up' }),
-      h('div', { class: 'cards' }, v.comingUp.map((f) => {
-        const url = safeUrl(f.url, ['https:']);
-        return h(url ? 'a' : 'div', { class: 'card', href: url || null, target: url ? '_blank' : null, rel: url ? 'noopener' : null }, [
-          h('span', { class: 'tile' }, [h('span', { class: 'mon', text: f.month }), h('span', { class: 'num hf', text: f.day })]),
-          h('span', { class: 'txt' }, [h('span', { class: 'name hf', text: f.title }), h('span', { class: 'when', text: f.when })]),
-        ]);
-      })),
+      h('div', { class: 'cards' }, v.comingUp.map((f) => h('div', { class: 'card' }, [
+        h('span', { class: 'tile' }, [h('span', { class: 'mon', text: f.month }), h('span', { class: 'num hf', text: f.day })]),
+        h('span', { class: 'txt' }, [h('span', { class: 'name hf', text: f.title }), h('span', { class: 'when', text: f.when })]),
+      ]))),
     );
 
     sections.replaceChildren(...v.sections.map((s) => h('fieldset', { class: s.kind === 'calendar' ? 'cal-section' : '' }, [
