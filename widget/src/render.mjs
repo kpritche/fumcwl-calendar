@@ -100,7 +100,7 @@ export function mount(host, { feedUrl, css, now = () => new Date() }) {
   const weekly = h('button', { type: 'button', class: 'switch', role: 'switch', 'aria-checked': 'false', 'data-key': 'weekly',
     'aria-label': 'Hide weekly events', 'aria-describedby': 'fcal-weekly-note',
     onclick: () => dispatch({ type: 'weekly' }) }, [
-    h('span', { class: 'words' }, [h('span', { class: 'main', text: 'Hide weekly events' }), h('span', { class: 'sub', id: 'fcal-weekly-note', text: 'Highlighted events stay' })]),
+    h('span', { class: 'words' }, [h('span', { class: 'main', text: 'Hide recurring events' }), h('span', { class: 'sub', id: 'fcal-weekly-note'})]),
     h('span', { class: 'track', 'aria-hidden': 'true' }),
   ]);
   const reset = h('button', { type: 'button', class: 'reset', text: 'Reset filters', hidden: true, 'data-key': 'reset',
