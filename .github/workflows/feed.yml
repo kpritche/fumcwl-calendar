@@ -4,7 +4,7 @@ name: Publish calendar feed
 
 on:
   schedule:
-    - cron: '7,37 * * * *' # twice an hour, off the top of the hour when GitHub is busiest
+    - cron: '23,53 * * * *' # twice an hour, off the top of the hour when GitHub is busiest
   workflow_dispatch:
 
 permissions: {}
