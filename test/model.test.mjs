@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { describe, linkUrl, plainText } from '../feed/describe.mjs';
-import { buildFeed, isWeekly } from '../feed/model.mjs';
+import { buildFeed, isRecurring } from '../feed/model.mjs';
 import { event, input, instance, NOW, TZ, calendars, tagGroups, tags } from './fixtures/pco.mjs';
 
 const { feed, ics } = buildFeed(input());
@@ -33,18 +33,18 @@ test('all-day events keep the dates PCO wrote', () => {
   assert.deepEqual([byId.retreat.date, byId.retreat.endDate, byId.retreat.allDay, byId.retreat.start], ['2027-01-09', '2027-01-10', true, '']);
 });
 
-test('weekly comes from PCO recurrence, never from names', () => {
-  assert.equal(byId.w0.weekly, true);
+test('recurring comes from PCO recurrence, never from names', () => {
+  assert.equal(byId.w0.recurring, true);
   assert.equal(byId.w0.repeats, 'Every Sunday');
-  assert.equal(byId.santa.weekly, false);
+  assert.equal(byId.santa.recurring, false);
   assert.equal(byId.santa.repeats, '');
-  assert.equal(isWeekly('Weekly', [1]), true);
-  assert.equal(isWeekly('Monthly', [1, 2, 3, 4]), false);
-  assert.equal(isWeekly('Daily', [1, 2]), false, 'a two-day event is not a weekly gathering');
-  assert.equal(isWeekly('Daily', [1, 2, 3, 4, 5, 6, 7]), true);
-  const week = 7 * 86400000;
-  assert.equal(isWeekly('', [0, week, 2 * week]), true, 'no recurrence field: weekly spacing');
-  assert.equal(isWeekly(null, [0, 30 * 86400000, 60 * 86400000]), false);
+  assert.equal(isRecurring('Weekly', [1]), true);
+  assert.equal(isRecurring('Monthly', [1]), true);
+  assert.equal(isRecurring('None', [1, 2, 3, 4]), false);
+  assert.equal(isRecurring('Daily', [1, 2]), false, 'a two-day event is not a weekly gathering');
+  assert.equal(isRecurring('Daily', [1, 2, 3, 4, 5, 6, 7]), true);
+  assert.equal(isRecurring('', [0, 1, 2]), true, 'no recurrence field: three occurrences are a series');
+  assert.equal(isRecurring(null, [0, 1]), false);
 });
 
 test('featured is PCO\'s flag', () => {

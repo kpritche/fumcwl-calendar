@@ -18,13 +18,13 @@ const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 
 /**
  * @typedef {import('../../feed/model.mjs').Feed} Feed
  * @typedef {import('../../feed/model.mjs').FeedEvent} FeedEvent
- * @typedef {{ flipped: string[], tags: string[], hideWeekly: boolean, query: string,
+ * @typedef {{ flipped: string[], tags: string[], hideRecurring: boolean, query: string,
  *   view: 'list'|'month', extraWeeks: number, month: string, day: string }} State
  */
 
 /** @returns {State} */
 export function initialState() {
-  return { flipped: [], tags: [], hideWeekly: false, query: '', view: 'list', extraWeeks: 0, month: '', day: '' };
+  return { flipped: [], tags: [], hideRecurring: false, query: '', view: 'list', extraWeeks: 0, month: '', day: '' };
 }
 
 /** Today's date where the church is, whatever zone the visitor is in. @param {Date} now @param {string} tz */
@@ -100,7 +100,7 @@ export function deriveView(feed, state, today) {
   const keep = (e) => {
     if (!shown[e.cal]) return false;
     for (const ids of picks.values()) if (!e.tags.some((t) => ids.includes(t))) return false;
-    if (state.hideWeekly && e.weekly && !e.featured) return false;
+    if (state.hideRecurring && e.recurring && !e.featured) return false;
     if (query && !`${e.title} ${calendar[e.cal].name} ${e.where}`.toLowerCase().includes(query)) return false;
     return true;
   };
@@ -130,7 +130,7 @@ export function deriveView(feed, state, today) {
   // Coming up: one-time events PCO marks Featured, on calendars that start shown.
   const seen = new Set();
   const comingUp = upcoming
-    .filter((e) => e.featured && !e.weekly && !calendar[e.cal].hidden && e.date >= today)
+    .filter((e) => e.featured && !e.recurring && !calendar[e.cal].hidden && e.date >= today)
     .filter((e) => (seen.has(e.event) ? false : (seen.add(e.event), true)))
     .slice(0, 4)
     .map((e) => ({
@@ -152,7 +152,7 @@ export function deriveView(feed, state, today) {
     sections.push({ kind: /** @type {'calendar'|'tag'} */ ('tag'), name: g.name,
       options: g.tags.map((t) => chip(t.id, t.name, t.color, state.tags.includes(t.id))) });
   }
-  const changed = state.flipped.length + [...picks.values()].flat().length + (state.hideWeekly ? 1 : 0) + (query ? 1 : 0);
+  const changed = state.flipped.length + [...picks.values()].flat().length + (state.hideRecurring ? 1 : 0) + (query ? 1 : 0);
 
   // List: today through the Sunday after next, plus two weeks per "show more".
   const lastDate = upcoming.reduce((max, e) => (e.date > max ? e.date : max), today);
@@ -191,7 +191,7 @@ export function deriveView(feed, state, today) {
   const cells = [];
   for (let date = gridStart; date <= gridEnd; date = addDays(date, 1)) {
     const events = date < today ? [] : byDate.get(date) || [];
-    const plain = events.filter((e) => !e.featured && !e.weekly);
+    const plain = events.filter((e) => !e.featured && !e.recurring);
     cells.push({
       date,
       num: dayNum(date),
@@ -204,7 +204,7 @@ export function deriveView(feed, state, today) {
       bars: events.filter((e) => e.featured).map((e) => e.title),
       items: plain.slice(0, 2).map((e) => ({ color: calendar[e.cal].color, text: `${e.allDay ? '' : `${shortClock(e.start)} `}${e.title}` })),
       more: Math.max(0, plain.length - 2),
-      weekly: events.filter((e) => e.weekly && !e.featured).length,
+      recurring: events.filter((e) => e.recurring && !e.featured).length,
       dots: [...new Set(events.map((e) => calendar[e.cal].color))].slice(0, 4),
     });
   }
@@ -214,7 +214,7 @@ export function deriveView(feed, state, today) {
     comingUp,
     sections,
     changed,
-    hideWeekly: state.hideWeekly,
+    hideRecurring: state.hideRecurring,
     view: state.view,
     list: {
       heading: rangeLabel(today, listEnd > lastDate ? (lastDate > today ? lastDate : today) : listEnd),
@@ -256,7 +256,7 @@ export function shortClock(time) {
  * The visitor's taps, as state changes.
  * @param {State} state
  * @param {{ type: 'calendar'|'tag'|'day'|'month'|'query', value: string }
- *   | { type: 'weekly'|'more'|'reset' } | { type: 'view', value: 'list'|'month' }} action
+ *   | { type: 'recurring'|'more'|'reset' } | { type: 'view', value: 'list'|'month' }} action
  * @returns {State}
  */
 export function reduce(state, action) {
@@ -265,9 +265,9 @@ export function reduce(state, action) {
   switch (action.type) {
     case 'calendar': return { ...state, flipped: toggle(state.flipped, action.value) };
     case 'tag': return { ...state, tags: toggle(state.tags, action.value) };
-    case 'weekly': return { ...state, hideWeekly: !state.hideWeekly };
+    case 'recurring': return { ...state, hideRecurring: !state.hideRecurring };
     case 'query': return { ...state, query: action.value };
-    case 'reset': return { ...state, flipped: [], tags: [], hideWeekly: false, query: '' };
+    case 'reset': return { ...state, flipped: [], tags: [], hideRecurring: false, query: '' };
     case 'view': return { ...state, view: action.value };
     case 'more': return { ...state, extraWeeks: state.extraWeeks + 1 };
     case 'month': return { ...state, month: action.value, day: '' };

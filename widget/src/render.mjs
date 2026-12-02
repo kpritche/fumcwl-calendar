@@ -97,9 +97,9 @@ export function mount(host, { feedUrl, css, now = () => new Date() }) {
   const search = /** @type {HTMLInputElement} */ (h('input', { id: 'fcal-q', type: 'search', placeholder: 'Search events', autocomplete: 'off',
     oninput: () => dispatch({ type: 'query', value: search.value }) }));
   const sections = h('div', { class: 'sections' });
-  const weekly = h('button', { type: 'button', class: 'switch', role: 'switch', 'aria-checked': 'false', 'data-key': 'weekly',
-    onclick: () => dispatch({ type: 'weekly' }) }, [
-    h('span', { class: 'main', text: 'Hide weekly events' }),
+  const recurringSwitch = h('button', { type: 'button', class: 'switch', role: 'switch', 'aria-checked': 'false', 'data-key': 'recurring',
+    onclick: () => dispatch({ type: 'recurring' }) }, [
+    h('span', { class: 'main', text: 'Hide recurring events' }),
     h('span', { class: 'track', 'aria-hidden': 'true' }),
   ]);
   const reset = h('button', { type: 'button', class: 'reset', text: 'Reset filters', hidden: true, 'data-key': 'reset',
@@ -109,7 +109,7 @@ export function mount(host, { feedUrl, css, now = () => new Date() }) {
       h('label', { class: 'label', for: 'fcal-q', text: 'Search' }),
       h('div', { class: 'search' }, [icon(ICON.search), search]),
     ]),
-    sections, weekly, reset,
+    sections, recurringSwitch, reset,
   ]);
   const results = h('section', { class: 'results', 'aria-label': 'Events' });
   const quick = h('div', { class: 'quick' });
@@ -217,7 +217,7 @@ export function mount(host, { feedUrl, css, now = () => new Date() }) {
       h('div', { class: 'chips' }, s.options.map((o) => chip(o, s.kind, 'rail'))),
     ])));
     sections.hidden = v.sections.length === 0;
-    weekly.setAttribute('aria-checked', String(v.hideWeekly));
+    recurringSwitch.setAttribute('aria-checked', String(v.hideRecurring));
     reset.hidden = v.changed === 0;
 
     const calendars = v.sections.find((s) => s.kind === 'calendar');
@@ -260,7 +260,7 @@ export function mount(host, { feedUrl, css, now = () => new Date() }) {
             ...c.bars.map((t) => h('span', { class: 'feat', text: t })),
             ...c.items.map((i) => h('span', { class: 'item' }, [h('span', { class: 'dot', dot: i.color }), h('span', { text: i.text })])),
             c.more > 0 && h('span', { class: 'fold', text: `+ ${c.more} more` }),
-            c.weekly > 0 && h('span', { class: 'fold', text: `+ ${c.weekly} weekly` }),
+            c.recurring > 0 && h('span', { class: 'fold', text: `+ ${c.recurring} recurring` }),
             h('span', { class: 'dots', 'aria-hidden': 'true' }, c.dots.map((color) => h('span', { class: 'dot', dot: color }))),
           ])),
         ]),

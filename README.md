@@ -14,7 +14,8 @@ Nothing runs on church hardware. If GitHub stops updating the feed, the page kee
 | To do this on the website | Do this in Planning Center Calendar |
 |---|---|
 | Show an event | Publish it to Church Center (the same switch as today) |
-| Highlight an event, and keep it when "Hide weekly events" is on | Mark the event **Featured** |
+| Highlight an event, and keep it when "Hide recurring events" is on | Mark the event **Featured** |
+| Decide what "Hide recurring events" hides | Nothing to do: any event PCO repeats (weekly, monthly, daily for a week or more) |
 | Put an event in "Coming up" | Mark a one-time event **Featured** |
 | Add a filter section | Create a tag group; its tags become the chips once events use them |
 | Rename a filter chip | Rename the calendar or tag |
@@ -53,7 +54,7 @@ The preview takes `?w=390` to see the phone layout and `?now=2026-12-07T18:00:00
 
 | Path | What it holds |
 |---|---|
-| `feed/model.mjs` | The rules: which events are public, weekly, featured, hidden by default |
+| `feed/model.mjs` | The rules: which events are public, recurring, featured, shown by default |
 | `feed/pco.mjs` | The Planning Center client. It can only read |
 | `shared/dates.mjs` | Church-local dates, used by both sides |
 | `widget/src/logic.mjs` | What the page shows for a given feed, filter choices and date |

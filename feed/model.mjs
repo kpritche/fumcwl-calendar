@@ -11,7 +11,7 @@
  *     PCO description says "shown by default". Every other calendar is still
  *     in the filters, switched off.
  *   - A highlighted event is one PCO marks Featured.
- *   - "Weekly" comes from PCO's recurrence field.
+ *   - "Recurring" comes from PCO's recurrence field.
  *
  * An event's description is published, as text and links only (see
  * describe.mjs). Its owner and anything about people never are.
@@ -75,20 +75,19 @@ function span(start, end, allDay, tz) {
 }
 
 /**
- * Whether PCO's recurrence says this event is a regular weekly gathering.
- * Daily counts once it runs a week or more; a two-day "every day" event is a
- * special. With no recurrence field at all, fall back to the spacing of the
- * occurrences themselves.
- * @param {string|null|undefined} recurrence @param {number[]} starts epoch ms, sorted
+ * Whether PCO's recurrence says this event is one of a repeating series.
+ * "Daily" counts once it runs a week or more: a two-day "every day" event is a
+ * special, not a routine. With no recurrence field at all, three or more
+ * occurrences in the feed's window count as a series.
+ * @param {string|null|undefined} recurrence PCO's value: None, Daily, Weekly, Monthly, ...
+ * @param {number[]} starts epoch ms of the event's occurrences in the window
  */
-export function isWeekly(recurrence, starts) {
+export function isRecurring(recurrence, starts) {
   const rec = clean(recurrence).toLowerCase();
-  if (rec === 'weekly') return true;
+  if (rec === 'none') return false;
   if (rec === 'daily') return starts.length >= 7;
-  if (rec) return false;
-  if (starts.length < 3) return false;
-  const gaps = starts.slice(1).map((t, i) => (t - starts[i]) / 86400000).sort((a, b) => a - b);
-  return gaps[Math.floor(gaps.length / 2)] <= 7;
+  if (rec) return true;
+  return starts.length >= 3;
 }
 
 /**
@@ -97,7 +96,7 @@ export function isWeekly(recurrence, starts) {
  * @typedef {{ id: string, name: string, tags: FeedTag[] }} FeedTagGroup
  * @typedef {{ id: string, event: string, title: string, date: string, endDate?: string,
  *   start: string, end: string, allDay?: boolean, cal: string, tags: string[],
- *   weekly: boolean, repeats: string, featured: boolean, where: string }} FeedEvent
+ *   recurring: boolean, repeats: string, featured: boolean, where: string }} FeedEvent
  * @typedef {{ v: number, generated: string, tz: string, subscribe: string, calendars: FeedCalendar[],
  *   tagGroups: FeedTagGroup[], events: FeedEvent[],
  *   details: Record<string, import('./describe.mjs').Paragraph[]> }} Feed  `details` is keyed by `FeedEvent.event`
@@ -178,7 +177,7 @@ export function buildFeed({ calendars, tagGroups, tags, instancePages, now, tz, 
       end: when.end,
       cal: String(cal),
       tags: (instance.relationships?.tags?.data || []).map((/** @type {any} */ t) => String(t.id)),
-      weekly: false,
+      recurring: false,
       repeats: /^does not repeat$/i.test(repeats) ? '' : repeats,
       featured: Boolean(pa.featured),
       where: clean(location.split(' - ')[0]),
@@ -193,7 +192,7 @@ export function buildFeed({ calendars, tagGroups, tags, instancePages, now, tz, 
 
   for (const row of rows) {
     const starts = (startsByEvent.get(row.event) || []).slice().sort((x, y) => x - y);
-    row.weekly = isWeekly(recurrenceByEvent.get(row.event), starts);
+    row.recurring = isRecurring(recurrenceByEvent.get(row.event), starts);
   }
   rows.sort((x, y) => x.date.localeCompare(y.date) || Number(Boolean(y.allDay)) - Number(Boolean(x.allDay))
     || x.start.localeCompare(y.start) || x.title.localeCompare(y.title));

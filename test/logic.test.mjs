@@ -69,10 +69,10 @@ test('tag sections come from the feed and narrow the list', () => {
   assert.deepEqual([...new Set(titles(either))].sort(), ['Sunday Class', 'Sunday Worship']);
 });
 
-test('Hide weekly keeps Featured events', () => {
-  const v = deriveView(feed, after({ type: 'weekly' }), TODAY);
+test('Hide recurring keeps Featured events', () => {
+  const v = deriveView(feed, after({ type: 'recurring' }), TODAY);
   assert.equal(titles(v).includes('Sunday Class'), false);
-  assert.equal(titles(v).includes('Sunday Worship'), true, 'weekly but Featured');
+  assert.equal(titles(v).includes('Sunday Worship'), true, 'recurring but Featured');
   assert.equal(titles(v).includes('Card Group'), true);
   assert.equal(v.list.days.flatMap((d) => d.events).find((e) => e.title === 'Sunday Worship')?.featured, true);
 });
@@ -83,7 +83,7 @@ test('search matches titles and calendar names; reset clears everything', () => 
   const v = deriveView(feed, after({ type: 'query', value: 'zzz' }), TODAY);
   assert.equal(v.list.empty, true);
   assert.equal(v.changed, 1);
-  const cleared = after({ type: 'query', value: 'zzz' }, { type: 'weekly' }, { type: 'calendar', value: '2' }, { type: 'reset' });
+  const cleared = after({ type: 'query', value: 'zzz' }, { type: 'recurring' }, { type: 'calendar', value: '2' }, { type: 'reset' });
   assert.equal(deriveView(feed, cleared, TODAY).changed, 0);
 });
 
@@ -128,7 +128,7 @@ test('rows carry what the page prints', () => {
   assert.deepEqual([retreat?.start, retreat?.end], ['All day', 'to Jan 10']);
 });
 
-test('month grid: Featured as bars, weekly folded to a count, a picked day lists its events', () => {
+test('month grid: Featured as bars, recurring folded to a count, a picked day lists its events', () => {
   const v = deriveView(feed, after({ type: 'view', value: 'month' }), TODAY);
   assert.equal(v.month.heading, 'December 2026');
   assert.equal(v.month.cells.length % 7, 0);
@@ -137,7 +137,7 @@ test('month grid: Featured as bars, weekly folded to a count, a picked day lists
   assert.equal(v.month.next, '2027-01');
   const cell = (/** @type {string} */ d) => v.month.cells.find((c) => c.date === d);
   assert.deepEqual(cell('2026-12-06')?.bars, ['Sunday Worship']);
-  assert.equal(cell('2026-12-06')?.weekly, 1);
+  assert.equal(cell('2026-12-06')?.recurring, 1);
   assert.deepEqual(cell('2026-12-02')?.items.map((i) => i.text), ['2:30p Card Group']);
   assert.equal(cell('2026-12-01')?.isPast, true);
   assert.equal(v.month.picked, TODAY);
@@ -150,8 +150,8 @@ test('month grid: Featured as bars, weekly folded to a count, a picked day lists
 });
 
 test('filters apply to the month too', () => {
-  const v = deriveView(feed, after({ type: 'view', value: 'month' }, { type: 'weekly' }), TODAY);
-  assert.equal(v.month.cells.find((c) => c.date === '2026-12-06')?.weekly, 0);
+  const v = deriveView(feed, after({ type: 'view', value: 'month' }, { type: 'recurring' }), TODAY);
+  assert.equal(v.month.cells.find((c) => c.date === '2026-12-06')?.recurring, 0);
 });
 
 test('a feed more than three days old is flagged', () => {
