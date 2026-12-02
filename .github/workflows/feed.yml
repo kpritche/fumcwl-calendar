@@ -28,7 +28,7 @@ jobs:
 
       # A commit that breaks a rule never reaches the church site.
       - name: Check the rules
-        run: node --test test/
+        run: node --test test/*.test.mjs
 
       - name: Read Planning Center
         id: build

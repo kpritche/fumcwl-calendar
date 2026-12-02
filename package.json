@@ -3,10 +3,10 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test test/",
+    "test": "node --test test/*.test.mjs",
     "typecheck": "tsc -p .",
     "build": "bun widget/build.mjs",
-    "verify": "node --test test/ && tsc -p . && bun widget/build.mjs"
+    "verify": "node --test test/*.test.mjs && tsc -p . && bun widget/build.mjs"
   },
   "devDependencies": { "@types/node": "^20", "typescript": "^5" }
 }
