@@ -99,7 +99,7 @@ export function mount(host, { feedUrl, css, now = () => new Date() }) {
   const sections = h('div', { class: 'sections' });
   const recurringSwitch = h('button', { type: 'button', class: 'switch', role: 'switch', 'aria-checked': 'false', 'data-key': 'recurring',
     onclick: () => dispatch({ type: 'recurring' }) }, [
-    h('span', { class: 'main', text: 'Hide recurring events' }),
+    h('span', { class: 'main', text: 'Show only special events' }),
     h('span', { class: 'track', 'aria-hidden': 'true' }),
   ]);
   const reset = h('button', { type: 'button', class: 'reset', text: 'Reset filters', hidden: true, 'data-key': 'reset',

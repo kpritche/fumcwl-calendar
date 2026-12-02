@@ -14,8 +14,8 @@ Nothing runs on church hardware. If GitHub stops updating the feed, the page kee
 | To do this on the website | Do this in Planning Center Calendar |
 |---|---|
 | Show an event | Publish it to Church Center (the same switch as today) |
-| Highlight an event, and keep it when "Hide recurring events" is on | Mark the event **Featured** |
-| Decide what "Hide recurring events" hides | Nothing to do: any event PCO repeats (weekly, monthly, daily for a week or more) |
+| Highlight an event, and keep it when "Show only special events" is on | Mark the event **Featured** |
+| Decide what counts as special | Nothing to do: "Show only special events" hides any event PCO repeats (weekly, monthly, daily for a week or more) unless it is Featured |
 | Put an event in "Coming up" | Mark a one-time event **Featured** |
 | Add a filter section | Create a tag group; its tags become the chips once events use them |
 | Rename a filter chip | Rename the calendar or tag |
