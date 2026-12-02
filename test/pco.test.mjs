@@ -23,7 +23,7 @@ test('it only ever sends GET, with the token, to PCO', async () => {
   assert.ok(calls.every((c) => c.init.method === 'GET' && c.init.redirect === 'error' && c.url.startsWith(API)));
   assert.equal(calls[0].init.headers.Authorization, `Basic ${Buffer.from('id:shh').toString('base64')}`);
   const first = new URL(calls[0].url).searchParams;
-  assert.equal(first.get('include'), 'event,tags');
+  assert.equal(first.get('include'), 'event,tags,event_times');
   assert.equal(first.get('where[starts_at][gte]'), '2026-12-01T00:00:00Z');
   assert.equal(first.get('where[starts_at][lte]'), '2026-12-31T00:00:00Z');
 });

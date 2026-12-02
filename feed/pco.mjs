@@ -71,7 +71,7 @@ export function pcoClient({ appId, secret, fetchImpl = fetch }) {
       const iso = (/** @type {Date} */ d) => d.toISOString().replace(/\.\d{3}Z$/, 'Z');
       return pages('/event_instances', {
         order: 'starts_at',
-        include: 'event,tags',
+        include: 'event,tags,event_times',
         'where[starts_at][gte]': iso(from),
         'where[starts_at][lte]': iso(to),
       });

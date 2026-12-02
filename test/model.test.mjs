@@ -29,6 +29,30 @@ test('an event with no published time falls back to its start, and keeps its end
   assert.deepEqual([byId.santa.date, byId.santa.start, byId.santa.endDate, byId.santa.end], ['2026-12-04', '15:00', '2026-12-05', '12:00']);
 });
 
+test('with no published time, an event shows its own time block, never set-up or tear-down', () => {
+  /** @param {Array<[string, string, string, boolean?]>} blocks name, start, end, visible */
+  const feedFor = (blocks, /** @type {string|null} */ published = null) => {
+    const one = input();
+    const occurrence = /** @type {any} */ (instance('x', 'e', '2026-12-04T20:00:00Z', '2026-12-05T17:00:00Z',
+      { published_starts_at: published, published_ends_at: published && '2026-12-05T16:00:00Z' }));
+    occurrence.relationships.event_times = { data: blocks.map((_, i) => ({ type: 'EventTime', id: `b${i}` })) };
+    /** @type {any[]} */
+    const included = [event('e', '1'), ...blocks.map(([name, starts, ends, visible], i) => (
+      { type: 'EventTime', id: `b${i}`, attributes: { name, starts_at: starts, ends_at: ends, visible_on_widget_and_ical: Boolean(visible) } }))];
+    one.instancePages = [{ data: [occurrence], included }];
+    const e = buildFeed(one).feed.events[0];
+    return [e.date, e.start, e.end, e.endDate];
+  };
+  const setup = /** @type {[string, string, string]} */ (['Setup', '2026-12-04T20:00:00Z', '2026-12-05T14:00:00Z']);
+  const party = /** @type {[string, string, string]} */ (['Breakfast Party', '2026-12-05T14:00:00Z', '2026-12-05T16:00:00Z']);
+  const teardown = /** @type {[string, string, string]} */ (['Teardown', '2026-12-05T16:00:00Z', '2026-12-05T17:00:00Z']);
+  assert.deepEqual(feedFor([setup, party, teardown]), ['2026-12-05', '09:00', '11:00', undefined]);
+  assert.deepEqual(feedFor([['Set-up', setup[1], setup[2]], party, ['Tear Down', teardown[1], teardown[2]]]), ['2026-12-05', '09:00', '11:00', undefined]);
+  assert.deepEqual(feedFor([setup, teardown]), ['2026-12-04', '15:00', '12:00', '2026-12-05'], 'nothing but set-up and tear-down: the whole booking');
+  assert.deepEqual(feedFor([]), ['2026-12-04', '15:00', '12:00', '2026-12-05'], 'no blocks at all: the whole booking');
+  assert.deepEqual(feedFor([setup, party, teardown], '2026-12-05T15:00:00Z'), ['2026-12-05', '10:00', '11:00', undefined], 'a published time always wins');
+});
+
 test('all-day events keep the dates PCO wrote', () => {
   assert.deepEqual([byId.retreat.date, byId.retreat.endDate, byId.retreat.allDay, byId.retreat.start], ['2027-01-09', '2027-01-10', true, '']);
 });

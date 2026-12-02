@@ -74,6 +74,34 @@ function span(start, end, allDay, tz) {
   return { date: s.date, endDate, start: s.time, end: e ? e.time : '' };
 }
 
+/** A time block that books the room around an event, not the event itself. */
+const SETUP_OR_TEARDOWN = /^\s*(set[\s-]?up|tear[\s-]?down|clean[\s-]?up)\b/i;
+
+/**
+ * When the event itself happens, without the set-up and tear-down booked
+ * around it.
+ *
+ * PCO's published time is the answer when it has one: it spans the time blocks
+ * someone marked visible. When no block is marked visible PCO publishes no
+ * time at all, and the occurrence's own start and end cover everything from
+ * set-up to tear-down. In that case use the blocks that are not set-up or
+ * tear-down, and only if there are none, the whole booking.
+ * @param {any} attributes the occurrence's attributes
+ * @param {any[]} blocks its EventTime records
+ * @returns {{ start: string, end: string }} ISO instants; '' when unknown
+ */
+function eventSpan(attributes, blocks) {
+  if (attributes.published_starts_at) {
+    return { start: attributes.published_starts_at, end: attributes.published_ends_at || attributes.ends_at || '' };
+  }
+  const timed = blocks.map((b) => b.attributes || {}).filter((b) => b.starts_at);
+  const own = timed.filter((b) => !SETUP_OR_TEARDOWN.test(b.name || ''));
+  if (own.length === 0) return { start: attributes.starts_at || '', end: attributes.ends_at || '' };
+  const starts = own.map((b) => b.starts_at).sort();
+  const ends = own.map((b) => b.ends_at || b.starts_at).sort();
+  return { start: starts[0], end: ends[ends.length - 1] };
+}
+
 /**
  * Whether PCO's recurrence says this event is one of a repeating series.
  * "Daily" counts once it runs a week or more: a two-day "every day" event is a
@@ -107,7 +135,7 @@ export function isRecurring(recurrence, starts) {
  * @param {any[]} input.calendars       `data` of GET /calendars, in PCO's order
  * @param {any[]} input.tagGroups       `data` of GET /tag_groups?include=tags
  * @param {any[]} input.tags            `included` Tag records of the same call
- * @param {any[]} input.instancePages   pages of GET /event_instances?include=event,tags
+ * @param {any[]} input.instancePages   pages of GET /event_instances?include=event,tags,event_times
  * @param {Date}  input.now
  * @param {string} input.tz             IANA zone the church keeps its clock in
  * @param {string} [input.publicBase]   where feed.json is served from, for the subscribe link
@@ -118,10 +146,15 @@ export function buildFeed({ calendars, tagGroups, tags, instancePages, now, tz, 
 
   /** @type {Map<string, any>} */
   const parents = new Map();
+  /** @type {Map<string, any>} */
+  const timeBlocks = new Map();
   /** @type {any[]} */
   const instances = [];
   for (const page of instancePages) {
-    for (const item of page.included || []) if (item.type === 'Event') parents.set(item.id, item);
+    for (const item of page.included || []) {
+      if (item.type === 'Event') parents.set(item.id, item);
+      else if (item.type === 'EventTime') timeBlocks.set(item.id, item);
+    }
     for (const item of page.data || []) instances.push(item);
   }
 
@@ -145,11 +178,11 @@ export function buildFeed({ calendars, tagGroups, tags, instancePages, now, tz, 
     const cal = parent.relationships?.calendar?.data?.id;
     if (!cal) continue;
 
-    // published_* is what Church Center shows; starts_at can include set-up time.
-    const startIso = a.published_starts_at || a.starts_at;
+    const blocks = (instance.relationships?.event_times?.data || [])
+      .map((/** @type {any} */ ref) => timeBlocks.get(ref.id)).filter(Boolean);
+    const { start: startIso, end: endIso } = eventSpan(a, blocks);
     if (!startIso) continue;
     const start = new Date(startIso);
-    const endIso = a.published_ends_at || a.ends_at;
     const end = endIso ? new Date(endIso) : null;
     if (Number.isNaN(start.getTime())) continue;
 
